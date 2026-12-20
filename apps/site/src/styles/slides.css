@@ -1,0 +1,102 @@
+/* 制作会社向けの資料のスライド: 1枚は1280×720。画面では幅に合わせて縮め（--k はページのスクリプトが入れる）、印刷では1枚を1ページにする */
+@layer theme, base, components, utilities;
+
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+@layer components {
+  .deck-body { padding: var(--sp-5) var(--gutter); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .deck { --k: 1; max-width: 1280px; margin-inline: auto; display: grid; gap: var(--sp-5); }
+  .sl { width: calc(1280px * var(--k)); height: calc(720px * var(--k)); overflow: hidden; border-radius: var(--r-lg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
+  .sl-in { position: relative; width: 1280px; height: 720px; padding: 60px 80px 84px; display: flex; flex-direction: column; background: var(--color-surface); transform: scale(var(--k)); transform-origin: 0 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .sl-head { margin-bottom: 24px; }
+  .sl-sub { margin: 0 0 10px; display: flex; align-items: baseline; gap: 12px; font-size: 15px; font-weight: 700; color: var(--color-muted); line-height: 1.3; }
+  .sl-n { color: var(--color-primary); font-variant-numeric: tabular-nums; }
+  .sl-title { margin: 0; font-size: 40px; font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; }
+  .sl-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 24px; }
+  .sl-lead { margin: 0; max-width: 1040px; font-size: 18px; line-height: 1.75; color: var(--color-muted); }
+  .sl-foot-line { margin: auto 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; color: var(--color-muted); }
+  .sl-foot-line a, .jn a { color: var(--color-link); font-weight: 700; text-underline-offset: 4px; }
+  .sl-ref { margin-left: 12px; padding: 2px 6px 3px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--color-line); font-size: 12px; font-weight: 700; line-height: 1.2; }
+  .sl-foot { list-style: none; margin: auto 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--color-muted); }
+  .sl-foot li { position: relative; padding-left: 18px; }
+  .sl-foot-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .sl-foot li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); }
+
+  .sl-page { position: absolute; left: 80px; right: 80px; bottom: 28px; display: flex; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--color-rule); font-size: 13px; font-weight: 700; color: var(--color-muted); }
+  .sl-logo { display: block; width: 20px; height: 20px; }
+  .sl-logo svg, .cv-mark svg { display: block; width: 100%; height: 100%; }
+  .sl-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  /* 表紙と最後の1枚: 主の色の面に白い文字 */
+  .sl-cover .sl-in, .sl-join .sl-in { background: var(--color-primary); color: var(--color-surface); }
+  .sl-cover .sl-in { padding-bottom: 60px; }
+  .cv-brand { margin: 0; display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 900; line-height: 1; }
+  .cv-mark { display: block; width: 52px; height: 52px; padding: 8px; border-radius: var(--r-lg); background: var(--color-surface); }
+  .cv-title { margin: auto 0 0; font-size: 60px; font-weight: 900; line-height: 1.22; letter-spacing: -0.03em; }
+  .cv-lead { margin: 28px 0 auto; font-size: 24px; font-weight: 700; color: rgb(255 255 255 / 0.88); }
+  .cv-meta { margin: 0; display: flex; gap: 12px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 0.4); font-size: 15px; font-weight: 700; }
+  .cv-meta span + span::before { content: '·'; margin-right: 12px; }
+  .sl-join .sl-sub, .sl-join .sl-n, .sl-join .sl-lead, .sl-join .sl-page { color: rgb(255 255 255 / 0.88); }
+  .sl-join .sl-page { border-top-color: rgb(255 255 255 / 0.4); }
+  .sl-join .sl-logo { padding: 2px; border-radius: var(--r-sm); background: var(--color-surface); }
+
+  /* 本文の形 */
+  .sl-cards { display: grid; gap: var(--gap-grid); }
+  .sl-cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sl-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sl-card { display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: var(--r-lg); background: var(--color-ground); }
+  .sl-card-n { margin-bottom: 36px; font-size: 44px; font-weight: 900; line-height: 1; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+  .sl-card b { font-size: 26px; font-weight: 900; line-height: 1.3; }
+  .sl-card span:last-child { font-size: 17px; line-height: 1.75; color: var(--color-muted); }
+  .sl-feat { margin: 0; border-top: var(--rule-dash); }
+  .sl-feat div { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: baseline; gap: 24px; padding: 12px 0; border-bottom: var(--rule-dash); }
+  .sl-feat dt { font-size: 19px; font-weight: 900; }
+  .sl-feat dd { margin: 0; font-size: 16px; line-height: 1.6; }
+  .sl-tbl { font-size: 17px; }
+  .sl-tbl th, .sl-tbl td { padding: 14px 24px 14px 0; }
+  .sl-fig { flex: none; }
+  .sl-fig .stk { grid-template-rows: auto 44px auto; }
+  .sl-fig .rl-fig { grid-template-rows: auto 64px auto; }
+  .sl-fig .rl-tag { top: calc(50% - 5px - 1.8em); }
+  .sl-fig .rl-node { padding: 16px; }
+  .sl-apps .ag-group { background: var(--color-ground); padding: 22px 20px; }
+  .sl-apps .ag-group li { background: var(--color-surface); font-size: 15px; }
+  .sl-apps .ag-group-t b { font-size: 19px; }
+  .sl-split { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; }
+  .sl-split-side { display: flex; flex-direction: column; }
+  .sl-scale { margin: 24px 0 0; padding-top: 20px; border-top: var(--rule-dash); font-size: 22px; font-weight: 900; line-height: 1.5; }
+  .sl-split .sl-lead { font-size: 19px; color: var(--color-ink); }
+  .sl-panel { display: flex; flex-direction: column; padding: 28px 32px; border-radius: var(--r-lg); background: var(--color-ground); }
+  .sl-cap { margin: 0 0 4px; font-size: 16px; font-weight: 900; }
+  .sl-money { font-size: 17px; }
+  .sl-money th, .sl-money td { padding: 13px 0 13px 16px; }
+  .sl-money th:first-child { padding-left: 0; }
+  .sl-money tfoot td { font-size: 30px; }
+  .sl-steps { gap: 14px; }
+  .sl-steps li { padding: 28px 22px; min-height: 330px; background: var(--color-ground); }
+  .sl-steps li:not(:last-child)::after { right: -12px; }
+  .sl-steps b { font-size: 22px; }
+  .sl-steps span:last-child { font-size: 16px; }
+  .jn { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .jn .sl-lead { font-size: 20px; }
+  .jn a { color: var(--color-surface); }
+  .jn-contacts { margin: 32px 0 0; display: grid; gap: 4px; }
+  .jn-contacts div { display: grid; grid-template-columns: 130px minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid rgb(255 255 255 / 0.35); font-size: 18px; }
+  .jn-contacts dt { font-weight: 700; color: rgb(255 255 255 / 0.8); }
+  .jn-contacts dd { margin: 0; }
+  .jn-road { padding: 28px; border-radius: var(--r-lg); background: var(--color-surface); color: var(--color-ink); }
+  .jn-road-t { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+  .jn-road-t b { font-size: 22px; font-weight: 900; }
+  .jn-road p:last-child { margin: 0; font-size: 16px; line-height: 1.75; color: var(--color-muted); }
+}
+
+@media print {
+  html, body { background: var(--color-surface); }
+  .deck-body { padding: 0; }
+  .deck { --k: 1 !important; max-width: none; gap: 0; }
+  .sl { border-radius: 0; box-shadow: none; break-after: page; }
+}

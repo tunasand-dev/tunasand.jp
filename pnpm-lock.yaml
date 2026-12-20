@@ -32,6 +32,9 @@ importers:
       '@ryusenkei/company':
         specifier: ^0.2.0
         version: 0.2.0
+      '@ryusenkei/core':
+        specifier: ^0.8.0
+        version: 0.8.0
       '@ryusenkei/web':
         specifier: ^0.17.0
         version: 0.17.0

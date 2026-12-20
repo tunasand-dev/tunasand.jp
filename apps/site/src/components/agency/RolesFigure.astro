@@ -1,0 +1,44 @@
+---
+/* 役割分担の図: 上の導入先から制作会社と Tunasand へお金が分かれ、Tunasand から制作会社へ紹介報酬。ページと資料で共通
+   狭い幅は、図の代わりに3本のお金の流れの一覧を出す */
+import mark from '../../assets/brand/mark.svg?raw';
+import { AGENCY_PAGE } from '../../agency.ts';
+
+const F = AGENCY_PAGE.roles.figure;
+const flows = [
+  { from: F.client.title, to: F.agency.title, label: F.work },
+  { from: F.client.title, to: F.tunasand.title, label: F.fee },
+  { from: F.tunasand.title, to: F.agency.title, label: F.reward, key: true },
+];
+---
+
+<div class="rl">
+  <div class="rl-fig" role="img" aria-label={F.label}>
+    <div class="rl-node rl-client"><b>{F.client.title}</b><span>{F.client.body}</span></div>
+    <div class="rl-links" aria-hidden="true">
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M420 0V50H166.7V100M580 0V50H833.3V100" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+      </svg>
+      <span class="rl-head rl-head-l"></span>
+      <span class="rl-head rl-head-r"></span>
+      <span class="rl-tag rl-tag-l">{F.work}</span>
+      <span class="rl-tag rl-tag-r">{F.fee}</span>
+    </div>
+    <div class="rl-node rl-agency"><b>{F.agency.title}</b>{F.agency.body.map((b) => <span>{b}</span>)}</div>
+    <span class="rl-reward"><span>{F.reward}</span></span>
+    <div class="rl-node rl-tunasand">
+      <b class="rl-brand"><span class="rl-mark" aria-hidden="true" set:html={mark} />{F.tunasand.title}</b>
+      {F.tunasand.body.map((b) => <span>{b}</span>)}
+    </div>
+  </div>
+  <ul class="rl-list">
+    {
+      flows.map((f) => (
+        <li class:list={[f.key && 'rl-key']}>
+          <span class="rl-path">{f.from}<span aria-hidden="true">→</span>{f.to}</span>
+          <b>{f.label}</b>
+        </li>
+      ))
+    }
+  </ul>
+</div>

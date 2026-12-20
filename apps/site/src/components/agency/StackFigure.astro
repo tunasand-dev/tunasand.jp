@@ -1,0 +1,18 @@
+---
+/* 組み方の図: 上に導入先のサイトと担当者、下に Tunasand の基盤。ページと資料で共通（幅はコンテナークエリーで切り替える） */
+import mark from '../../assets/brand/mark.svg?raw';
+import { AGENCY_PAGE } from '../../agency.ts';
+
+const F = AGENCY_PAGE.stack.figure;
+---
+
+<div class="stk" role="img" aria-label={F.label}>
+  <div class="stk-node stk-site"><b>{F.site.title}</b><span>{F.site.body}</span></div>
+  <div class="stk-node stk-staff"><b>{F.staff.title}</b><span>{F.staff.body}</span></div>
+  <span class="stk-link stk-link-site"><span>{F.api}</span></span>
+  <span class="stk-link stk-link-staff"></span>
+  <div class="stk-base">
+    <p class="stk-brand"><span class="stk-mark" aria-hidden="true" set:html={mark} /><b>{F.base.title}</b><span>{F.base.body}</span></p>
+    <ul>{F.base.chips.map((c) => <li>{c}</li>)}</ul>
+  </div>
+</div>
