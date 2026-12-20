@@ -1,0 +1,24 @@
+---
+import { TOP_ISSUES } from '../../top.ts';
+import Arrow from '../Arrow.astro';
+import SectionHead from '../SectionHead.astro';
+---
+
+<section id="issues" class="band">
+  <div class="wrap">
+    <SectionHead sub={TOP_ISSUES.sub} title={TOP_ISSUES.title} />
+    <div class="grid gap-3 md:grid-cols-3">
+      {
+        TOP_ISSUES.cards.map((c) => (
+          <a href={c.link.href} class="card" data-reveal>
+            <h3 class="h-card">{c.title}</h3>
+            <span class="go mt-auto pt-8">
+              <span class="t">{c.link.label}</span>
+              <Arrow />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,286 @@
+---
+import mark from '../assets/brand/mark.svg?raw';
+import Arrow from '../components/Arrow.astro';
+import Join from '../components/Join.astro';
+import SectionHead from '../components/SectionHead.astro';
+import SiteLayout from '../components/SiteLayout.astro';
+import { PRODUCT } from '../config.ts';
+import { PARTNERS_PAGE } from '../partners.ts';
+import { breadcrumbNode, faqNode } from '../structured-data.ts';
+import '../styles/partners.css';
+
+const P = PARTNERS_PAGE;
+const R = P.referral;
+const H = R.handover;
+const V = R.revenue;
+/* 売上の図: 棒の長さの基準（いちばん長い棒の合計、万円）と、構築、保守、紹介報酬の色 */
+const RV_MAX = Math.max(...V.bars.map((b) => b.values.reduce<number>((sum, v) => sum + v, 0)));
+const RV_FILLS = ['fill-primary', 'fill-ink', 'fill-toast'] as const;
+const D = P.developer;
+const C = P.certified;
+---
+
+<SiteLayout title={`${P.meta.title} | ${PRODUCT.name}`} description={P.meta.description} jsonLd={[breadcrumbNode(P.meta.title), faqNode(P.faq.items)]}>
+  <section class="band band-first">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="sub">{P.hero.sub}</p>
+        <h1 class="h-section">{P.hero.title}</h1>
+        <p class="lead">{P.hero.lead}</p>
+      </div>
+      <div class="grid gap-3 md:grid-cols-2">
+        {
+          P.programs.map((g) => (
+            <a href={`#${g.id}`} class="card" data-reveal>
+              <p class="sub">{g.audience}</p>
+              <h2 class="h-card pg-title">{g.title}</h2>
+              <p class="desc">{g.body}</p>
+              <p class="pg-num">
+                <b>{g.figure}</b>
+                <span>{g.figureLabel}</span>
+              </p>
+              <span class="go mt-6">
+                <span class="t">{P.more}</span>
+                <Arrow />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="referral" class="band sec-strong scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={R.sub} title={R.title} lead={R.lead} />
+      <div class="panel flow" role="img" aria-label={R.flow.figureTitle} data-reveal>
+        <div class="flow-node flow-client"><b>{R.flow.client.title}</b><span>{R.flow.client.body}</span></div>
+        <div class="flow-node flow-tunasand"><b class="flow-brand"><span class="flow-mark" aria-hidden="true" set:html={mark} />{R.flow.tunasand.title}</b><span>{R.flow.tunasand.body}</span></div>
+        <div class="flow-node flow-partner"><b>{R.flow.partner.title}</b><span>{R.flow.partner.body}</span></div>
+        <span class="flow-arrow flow-fee"><span>{R.flow.fee}</span></span>
+        <span class="flow-arrow flow-reward"><span>{R.flow.reward}</span></span>
+        <span class="flow-arrow flow-work"><span>{R.flow.work}</span></span>
+      </div>
+      <div class="panel mt-3 rv" data-reveal>
+        <div class="rv-head">
+          <h3 class="h-sub">{V.title}</h3>
+          <p>{V.lead}</p>
+        </div>
+        <ul class="rv-legend">
+          {
+            V.parts.map((p) => (
+              <li class={`rv-${p.tone}`}>
+                <b>{p.label}</b>
+                <span class="rv-amount">{p.amount}</span>
+                <span class="rv-who">{p.who}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="rv-chart" role="img" aria-label={V.figureTitle}>
+          {
+            V.bars.map((bar) => {
+              let x = 0;
+              return (
+                <div class="rv-row">
+                  <span class="rv-t">{bar.label}</span>
+                  <svg class="rv-bar" viewBox={`0 0 ${RV_MAX} 10`} preserveAspectRatio="none" aria-hidden="true">
+                    {bar.values.map((v, i) => {
+                      const seg = <rect x={x} y="0" width={v} height="10" class={RV_FILLS[i]} />;
+                      x += v;
+                      return seg;
+                    })}
+                  </svg>
+                  <b class="rv-total">{bar.total}</b>
+                </div>
+              );
+            })
+          }
+        </div>
+        <p class="rv-scale">{V.scale}</p>
+        <p class="mt-2 mb-0 text-[13px] text-muted">{V.note}</p>
+      </div>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        {
+          R.benefits.map((b) => (
+            <div class="card">
+              <h3 class="h-card">{b.title}</h3>
+              <p class="desc">{b.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-8" data-reveal>
+        <h3 class="h-sub">{R.business.title}</h3>
+        <ul class="biz">
+          {R.business.items.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="handover" class="band scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={H.sub} title={H.title} lead={H.lead} />
+      <div class="panel ho" data-reveal>
+        <div class="ho-grid">
+          <span class="ho-corner" aria-hidden="true"></span>
+          {
+            H.phases.map((p, i) => (
+              <div class="ho-phase">
+                <span class="ho-n">{String(i + 1).padStart(2, '0')}</span>
+                <b>{p.title}</b>
+                <span>{p.body}</span>
+              </div>
+            ))
+          }
+          {
+            H.lanes.map((l) => (
+              <>
+                <span class="ho-label">{l.label}</span>
+                {l.cells.map((c, i) => (
+                  <span class:list={['ho-cell', i === H.phases.length - 1 && 'ho-last']} data-phase={H.phases[i]?.title}>
+                    {c}
+                  </span>
+                ))}
+              </>
+            ))
+          }
+        </div>
+        <ul class="ho-notes">
+          {H.notes.map((n) => <li>{n}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="certified" class="band scroll-mt-24">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="sub">{C.sub}</p>
+        <h2 class="h-section tl"><span class="tx">{C.title}</span><span class="badge badge-line">{C.badge}</span></h2>
+        <p class="lead">{C.lead}</p>
+      </div>
+      <div class="grid gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" data-reveal>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {
+            C.benefits.map((b) => (
+              <div class="card">
+                <h3 class="h-card">{b.title}</h3>
+                <p class="desc">{b.body}</p>
+              </div>
+            ))
+          }
+        </div>
+        <div class="card cert-cond">
+          <h3 class="h-card">{C.conditions.title}</h3>
+          <ul>
+            {C.conditions.items.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="developer" class="band sec-strong scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={D.sub} title={D.title} lead={D.lead} />
+      <div class="panel fee" role="img" aria-label={D.fee.figureTitle} data-reveal>
+        <div class="fee-bar">
+          <div class="fee-free"><b>{D.fee.free.rate}</b><span>{D.fee.free.label}</span></div>
+          <div class="fee-paid"><b>{D.fee.paid.rate}</b><span>{D.fee.paid.label}</span></div>
+        </div>
+        <p class="fee-note">{D.fee.note}</p>
+      </div>
+      <div class="panel mt-3" data-reveal>
+        <h3 class="h-sub">{D.path.title}</h3>
+        <p class="mt-0 mb-5 text-muted">{D.path.lead}</p>
+        <ol class="ap">
+          {
+            D.path.steps.map((s, i) => (
+              <li class:list={[i === D.path.steps.length - 1 && 'ap-last']}>
+                <span class="ap-n">{String(i + 1).padStart(2, '0')}</span>
+                <b>{s.title}</b>
+                <dl>
+                  <dt>{D.path.labels.scope}</dt>
+                  <dd>{s.scope}</dd>
+                  <dt>{D.path.labels.need}</dt>
+                  <dd>{s.need}</dd>
+                  <dt>{D.path.labels.income}</dt>
+                  <dd>{s.income}</dd>
+                </dl>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="mt-8" data-reveal>
+        <h3 class="h-sub">{D.models.title}</h3>
+        <div class="overflow-x-auto">
+          <table class="tbl min-w-[560px]">
+            <thead>
+              <tr>{D.models.head.map((h) => <th scope="col">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {
+                D.models.rows.map(([first, ...rest]) => (
+                  <tr>
+                    <th scope="row">{first}</th>
+                    {rest.map((v, i) => (
+                      <td class:list={[i === rest.length - 1 && 'us']}>{v}</td>
+                    ))}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 mb-0 text-[13px] text-muted">{D.models.note}</p>
+      </div>
+      <div class="mt-3 grid gap-3 md:grid-cols-3" data-reveal>
+        {
+          D.points.map((p) => (
+            <div class="card">
+              <h3 class="h-card">{p.title}</h3>
+              <p class="desc">{p.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="developers" class="band sec-weak scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.developers.sub} title={P.developers.title} />
+      <div class="grid gap-3 md:grid-cols-3" data-reveal>
+        {
+          P.developers.cards.map((c) => (
+            <div class="card">
+              <h3 class="h-card">{c.title}</h3>
+              <p class="desc">{c.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band sec-weak">
+    <div class="wrap">
+      <SectionHead title={P.faq.title} />
+      <div class="faq" data-reveal>
+        {
+          P.faq.items.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Join title={P.join.title} body={P.join.body} cta={P.join.cta} mailSubject={P.join.mailSubject} />
+</SiteLayout>

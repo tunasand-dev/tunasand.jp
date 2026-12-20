@@ -1,0 +1,121 @@
+---
+import Arrow from '../components/Arrow.astro';
+import Join from '../components/Join.astro';
+import PricingPlans from '../components/PricingPlans.astro';
+import SectionHead from '../components/SectionHead.astro';
+import SiteLayout from '../components/SiteLayout.astro';
+import { CONTACT, PRODUCT } from '../config.ts';
+import { PRICING_OFFERS, PRICING_PAGE } from '../pricing.ts';
+import { breadcrumbNode, faqNode, productNode } from '../structured-data.ts';
+
+const P = PRICING_PAGE;
+const C = P.compare;
+const enterpriseMailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(C.enterprise.mailSubject)}`;
+---
+
+<SiteLayout
+  title={`${P.meta.title} | ${PRODUCT.name}`}
+  description={P.meta.description}
+  jsonLd={[productNode(P.meta.description, PRICING_OFFERS), breadcrumbNode(P.meta.title), faqNode(P.faq.items)]}
+>
+  <section class="band band-first">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="sub">{P.hero.sub}</p>
+        <h1 class="h-section">{P.hero.title}</h1>
+        <p class="lead">{P.hero.lead}</p>
+        <a class="link mt-4" href={P.hero.enterprise.href}><span class="t">{P.hero.enterprise.label}</span><Arrow /></a>
+      </div>
+      <PricingPlans />
+    </div>
+  </section>
+
+  <section id="compare" class="band">
+    <div class="wrap">
+      <SectionHead sub={C.sub} title={C.title} lead={C.lead} />
+      <div class="panel tbl-matrix-wrap" data-reveal>
+        <table class="tbl-matrix">
+          <thead>
+            <tr>
+              <td></td>
+              {C.plans.map((p) => <th scope="col">{p}</th>)}
+              <th scope="col" class="over">{C.overHead}</th>
+            </tr>
+          </thead>
+          {
+            C.groups.map((g) => (
+              <tbody>
+                <tr class="group">
+                  <th scope="colgroup" colspan={C.plans.length + 2}><span>{g.title}</span></th>
+                </tr>
+                {g.rows.map((r) => (
+                  <tr>
+                    <th scope="row">
+                      {r.label}
+                      {'note' in r && <small>{r.note}</small>}
+                    </th>
+                    {r.cells.map((v) =>
+                      typeof v === 'boolean' ? (
+                        <td>
+                          <span class={v ? 'yes' : 'no'} role="img" aria-label={v ? C.yes : C.no} />
+                        </td>
+                      ) : (
+                        <td>{v}</td>
+                      ),
+                    )}
+                    <td class="over">
+                      {'over' in r && r.over}
+                      {'overNote' in r && <small>{r.overNote}</small>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            ))
+          }
+        </table>
+      </div>
+      <div id="enterprise" class="panel mt-3 flex scroll-mt-24 flex-col items-start gap-6 md:flex-row md:items-center md:justify-between" data-reveal>
+        <div>
+          <h3 class="h-card">{C.enterprise.title}</h3>
+          <p class="mt-2 mb-0 text-muted">{C.enterprise.body}</p>
+        </div>
+        <a class="btn btn-secondary" href={enterpriseMailto}>{C.enterprise.cta}<Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="band">
+    <div class="wrap">
+      <SectionHead sub={P.support.sub} title={P.support.title} />
+      <div class="grid gap-3 md:grid-cols-3" data-reveal>
+        {
+          P.support.cards.map((c) => (
+            <div class="card gap-3">
+              <h3 class="h-card">{c.title}</h3>
+              <p class="m-0 text-xl font-black text-primary">{c.price}</p>
+              <p class="desc">{c.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band sec-weak">
+    <div class="wrap">
+      <SectionHead title={P.faq.title} />
+      <div class="faq" data-reveal>
+        {
+          P.faq.items.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Join />
+</SiteLayout>

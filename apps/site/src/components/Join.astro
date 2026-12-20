@@ -1,0 +1,22 @@
+---
+import { CONTACT } from '../config.ts';
+import { SITE_CTA } from '../site.ts';
+import { TOP_JOIN } from '../top.ts';
+import Arrow from './Arrow.astro';
+
+/* 既定はアカウントの作成（console のログイン）へのリンク。mailSubject を渡すと、その件名のお問い合わせのメール */
+type Props = { title?: readonly [string, string]; body?: string; cta?: string; mailSubject?: string };
+
+const { title = TOP_JOIN.title, body = TOP_JOIN.body, cta = SITE_CTA.long, mailSubject } = Astro.props;
+const href = mailSubject ? `mailto:${CONTACT.email}?subject=${encodeURIComponent(mailSubject)}` : SITE_CTA.href;
+---
+
+<section id="join" class="band band-first bg-primary text-white">
+  <div class="wrap grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+    <div data-reveal>
+      <h2 class="h-section">{title[0]}<br />{title[1]}</h2>
+      <p class="mt-5 mb-0 text-white/85">{body}</p>
+    </div>
+    <a class="btn btn-white" href={href} data-reveal>{cta}<Arrow /></a>
+  </div>
+</section>

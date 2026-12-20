@@ -1,0 +1,17 @@
+---
+/* 見つからないページ: 静的な資産の配信が 404.html を返す（wrangler.jsonc の not_found_handling） */
+import Arrow from '../components/Arrow.astro';
+import SiteLayout from '../components/SiteLayout.astro';
+import { PRODUCT } from '../config.ts';
+import { NOT_FOUND, SITE_LABELS } from '../site.ts';
+---
+
+<SiteLayout title={`${NOT_FOUND.title} | ${PRODUCT.name}`} description={NOT_FOUND.description} noindex>
+  <section class="band band-first">
+    <div class="wrap grid justify-items-center gap-6 py-16 text-center">
+      <h1 class="h-section">{NOT_FOUND.title}</h1>
+      <p class="lead">{NOT_FOUND.body}</p>
+      <a class="btn btn-primary" href="/">{SITE_LABELS.toTop}<Arrow /></a>
+    </div>
+  </section>
+</SiteLayout>

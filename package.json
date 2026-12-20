@@ -1,0 +1,34 @@
+{
+  "name": "tunasand.jp",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "ryusenkei": {
+    "dependabot": false
+  },
+  "scripts": {
+    "lint": "pnpm typecheck && prose-lint && pnpm lint:deps && ryusenkei-conventions check",
+    "lint:prose": "prose-lint",
+    "lint:deps": "node scripts/deps.ts",
+    "check": "node scripts/check.ts",
+    "typecheck": "pnpm -r --if-present typecheck && tsc",
+    "test": "vitest run --passWithNoTests",
+    "env:push": "node scripts/env.ts push",
+    "env:check": "node scripts/env.ts check",
+    "deploy": "node scripts/env.ts run node scripts/deploy.ts",
+    "deploy:check": "node scripts/deploy.ts --check",
+    "repo:settings": "ryusenkei-repo-settings",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@ryusenkei/conventions": "^0.12.0",
+    "@ryusenkei/prose-lint": "^0.4.0",
+    "@ryusenkei/scripts": "^0.6.1",
+    "@types/node": "^26.6.6",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.5"
+  }
+}

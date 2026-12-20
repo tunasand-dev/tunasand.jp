@@ -1,0 +1,33 @@
+---
+import type { Inline, Paragraph } from '@ryusenkei/web/legal';
+import DocPage from '../../components/DocPage.astro';
+import Text from '../../components/Text.astro';
+import { type Integration, INTEGRATIONS, integrationPage } from '../../integrations.ts';
+
+export const getStaticPaths = () => INTEGRATIONS.map((app) => ({ params: { app: app.id }, props: { app } }));
+
+const P = integrationPage((Astro.props as { app: Integration }).app);
+const parts = (p: Paragraph): readonly Inline[] => (typeof p === 'string' ? [p] : p);
+const rel = (url: string) => (url.startsWith('https://') ? 'noopener' : undefined);
+---
+
+<DocPage title={P.meta.title} description={P.meta.description}>
+  {P.intro.map((p) => <p><Text text={p} /></p>)}
+  {
+    P.sections.map((s) => (
+      <section>
+        <h2>{s.title}</h2>
+        {s.paragraphs?.map((p) => (
+          <p>{parts(p).map((part) => (typeof part === 'string' ? <Text text={part} /> : 'url' in part ? <a href={part.url} rel={rel(part.url)}>{part.text}</a> : null))}</p>
+        ))}
+        {s.bullets && (
+          <ul>
+            {s.bullets.map((b) => (
+              <li>{parts(b).map((part) => (typeof part === 'string' ? <Text text={part} /> : 'url' in part ? <a href={part.url} rel={rel(part.url)}>{part.text}</a> : null))}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))
+  }
+</DocPage>

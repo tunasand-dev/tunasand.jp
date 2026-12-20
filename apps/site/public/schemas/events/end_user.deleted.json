@@ -1,0 +1,46 @@
+{
+  "$id": "https://tunasand.jp/schemas/events/end_user.deleted.json",
+  "title": "end_user.deleted",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "end_user_id": {
+      "type": "string"
+    },
+    "from": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "active",
+            "suspended",
+            "withdrawn"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "to": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "active",
+            "suspended",
+            "withdrawn"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "end_user_id",
+    "from",
+    "to"
+  ]
+}

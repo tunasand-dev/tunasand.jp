@@ -1,0 +1,21 @@
+{
+  "$id": "https://tunasand.jp/schemas/events/installation.deleted.json",
+  "title": "installation.deleted",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "installation_id": {
+      "type": "string"
+    },
+    "app_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "installation_id",
+    "app_id"
+  ]
+}

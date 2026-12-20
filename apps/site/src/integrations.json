@@ -1,0 +1,36 @@
+[
+  {
+    "id": "google",
+    "label": "Google連携",
+    "accounts": [
+      {
+        "label": "Google",
+        "issuer": "https://accounts.google.com",
+        "scopes": [
+          "openid",
+          "email"
+        ]
+      }
+    ],
+    "channels": [
+      {
+        "label": "Googleカレンダー",
+        "scopes": [
+          "https://www.googleapis.com/auth/calendar.events",
+          "https://www.googleapis.com/auth/calendar.events.freebusy",
+          "https://www.googleapis.com/auth/calendar.calendarlist.readonly"
+        ]
+      },
+      {
+        "label": "Google Search Console",
+        "scopes": [
+          "https://www.googleapis.com/auth/webmasters.readonly"
+        ]
+      }
+    ],
+    "origins": [
+      "https://www.googleapis.com",
+      "https://searchconsole.googleapis.com"
+    ]
+  }
+]

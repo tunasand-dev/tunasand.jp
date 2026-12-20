@@ -1,0 +1,27 @@
+---
+import { TOP_PARTNERS } from '../../top.ts';
+import Arrow from '../Arrow.astro';
+import SectionHead from '../SectionHead.astro';
+---
+
+<section id="partners" class="band">
+  <div class="wrap">
+    <SectionHead sub={TOP_PARTNERS.sub} title={TOP_PARTNERS.title} />
+    <div class="grid gap-3 md:grid-cols-3">
+      {
+        TOP_PARTNERS.cards.map((c) => (
+          <a href={c.href} class="card" data-reveal>
+            <p class="sub">{c.audience}</p>
+            <h3 class="h-card text-[clamp(22px,2vw,28px)]">{c.title}</h3>
+            <p class="desc">{c.body}</p>
+            <span class="go mt-6">
+              <span class="t">{TOP_PARTNERS.more}</span>
+              <Arrow />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <p class="more"><a class="link" href={TOP_PARTNERS.cta.href}><span class="t">{TOP_PARTNERS.cta.label}</span><Arrow /></a></p>
+  </div>
+</section>

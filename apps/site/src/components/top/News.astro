@@ -1,0 +1,27 @@
+---
+import { TOP_NEWS } from '../../top.ts';
+import SectionHead from '../SectionHead.astro';
+---
+
+<section id="news" class="band sec-weak">
+  <div class="wrap">
+    <SectionHead title={TOP_NEWS.title} />
+    {
+      TOP_NEWS.items.length === 0 ? (
+        <p class="news-empty" data-reveal>
+          {TOP_NEWS.empty}
+        </p>
+      ) : (
+        <ul class="news" data-reveal>
+          {TOP_NEWS.items.map((n) => (
+            <li class="row">
+              <time datetime={n.date}>{n.date}</time>
+              <span class="badge badge-line">{n.kind}</span>
+              <span class="ttl">{n.title}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>

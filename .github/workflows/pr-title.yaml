@@ -1,0 +1,13 @@
+name: PR title
+on:
+  pull_request:
+    branches: [main]
+    types: [edited]
+concurrency:
+  group: pr-title-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  title:
+    uses: ryusenkei-inc/toolkit/.github/workflows/reusable-pr-title.yaml@main

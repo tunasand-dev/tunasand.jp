@@ -1,0 +1,386 @@
+---
+import { TOP_GUARD, TOP_LABELS } from '../../top.ts';
+import Arrow from '../Arrow.astro';
+import SectionHead from '../SectionHead.astro';
+
+const G = TOP_GUARD;
+const ACTOR_STEP = 84;
+const GATE_STEP = 70;
+const RECORD_STEP = 46;
+/* 札の幅: 13px の文字の数から決める（SVG は文字の幅を測れない） */
+const badgeWidth = (text: string) => text.length * 12 + 20;
+/* 検知の図の棒の高さの上限（件）。これを超える件数は上限の高さで描き、件数を文字で示す */
+const DETECT_SCALE = 140;
+---
+
+<section id="structure" class="band sec-strong">
+  <div class="layers3" id="layers3" data-reveal>
+    <div class="wrap">
+      <SectionHead sub={G.sub} title={G.title} lead={G.lead} />
+      <div class="l3-nav">
+        <div class="switch l3-switch" role="group" aria-label={G.nav.label}>
+          <span class="thumb" aria-hidden="true"></span>
+          {
+            G.slides.map((s, i) => (
+              <button type="button" class="l3-dot" data-go={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="n">{String(i + 1).padStart(2, '0')}</span>
+                {s.item}
+              </button>
+            ))
+          }
+        </div>
+        <div class="l3-arrows">
+          <button type="button" class="l3-arrow" data-dir="-1" aria-label={G.nav.prev} disabled>
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-10M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+          <button type="button" class="l3-arrow l3-next" data-dir="1" aria-label={G.nav.next}>
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="l3-track">
+        {
+          G.slides.map((s, i) => (
+            <section class:list={['l3-slide', i === 0 && 'is-active']} data-index={i} aria-label={s.item}>
+              <div class="l3-head">
+                <div>
+                  <p class="l3-item">{s.item}</p>
+                  <h3 class="l3-title">{s.title}</h3>
+                </div>
+                <ul class="l3-points">
+                  {s.points.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+              </div>
+              {s.id === 'defense' && (
+                <div class="l3-fig">
+            <svg class="guard hidden lg:block" viewBox="0 0 1200 420" role="img" aria-labelledby="guard-title">
+              <title id="guard-title">{G.figureTitle}</title>
+              <defs>
+                <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="fill-ink" d="M0 0L10 5L0 10z"></path></marker>
+                <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="fill-primary" d="M0 0L10 5L0 10z"></path></marker>
+              </defs>
+              <text x="0" y="22" class="g-cap">{G.actorsCaption}</text>
+              {
+                G.actors.map((a, i) => {
+                  const y = 60 + i * ACTOR_STEP;
+                  return (
+                    <g>
+                      <rect class="fill-surface stroke-line" x="0" y={y} width="250" height="60" rx="8" />
+                      <text x="18" y={y + 26} class="g-t">{a.title}</text>
+                      <text x="18" y={y + 46} class="g-s">{a.body}</text>
+                      <path class="stroke-ink" d={`M250 ${y + 30} H340`} stroke-width="1.5" fill="none" />
+                    </g>
+                  );
+                })
+              }
+              <rect class="fill-surface stroke-primary" x="420" y="40" width="340" height="364" rx="14" stroke-width="2.5"></rect>
+              <path class="stroke-ink" d="M340 90 V342" stroke-width="1.5" fill="none"></path>
+              <path class="draw-path stroke-primary" pathLength="1" d="M340 216 H414" stroke-width="2.5" fill="none" marker-end="url(#ahp)"></path>
+              <text x="444" y="76" class="g-k">{G.kernel.title}</text>
+              <text x="444" y="98" class="g-s">{G.kernel.body}</text>
+              {
+                G.gates.map((g, i) => {
+                  const y = 120 + i * GATE_STEP;
+                  return (
+                    <g>
+                      <rect class="fill-ground" x="444" y={y} width="292" height="60" rx="8" />
+                      <text x="462" y={y + 26} class="g-t">{g.title}</text>
+                      <text x="462" y={y + 46} class="g-s">{g.body}</text>
+                    </g>
+                  );
+                })
+              }
+              <text x="820" y="22" class="g-cap">{G.dataCaption}</text>
+              <rect class="fill-surface stroke-line" x="820" y="40" width="380" height="286" rx="12"></rect>
+              <text x="840" y="68" class="g-t">{G.data.org}</text>
+              <rect class="fill-ground" x="840" y="84" width="340" height="226" rx="10"></rect>
+              <text x="858" y="110" class="g-t">{G.data.project}</text>
+              <rect class="fill-surface stroke-ink" x="858" y="124" width="150" height="34" rx="6"></rect>
+              <text x="933" y="146" text-anchor="middle" class="g-t">{G.data.envs[0]}</text>
+              <rect class="fill-surface stroke-line" x="1016" y="124" width="150" height="34" rx="6"></rect>
+              <text x="1091" y="146" text-anchor="middle" class="g-s">{G.data.envs[1]}</text>
+              <rect class="fill-surface" x="858" y="168" width="308" height="128" rx="8"></rect>
+              {
+                G.records.map((r, i) => {
+                  const y = 154 + i * RECORD_STEP;
+                  const w = badgeWidth(r.badge);
+                  return (
+                    <g>
+                      {i > 0 && <line class="stroke-dash" x1="872" x2="1152" y1={y + 14} y2={y + 14} stroke-dasharray="3 4" />}
+                      <text x="874" y={y + 42} class="g-t">{r.title}</text>
+                      {'masked' in r && r.masked && <text x={874 + r.title.length * 15 + 12} y={y + 41} class="g-s" letter-spacing="2">{TOP_LABELS.masked}</text>}
+                      <rect class="fill-toast" x={1152 - w} y={y + 23} width={w} height="26" rx="4" />
+                      <text x={1152 - w / 2} y={y + 41} text-anchor="middle" class="g-b">{r.badge}</text>
+                    </g>
+                  );
+                })
+              }
+              <rect class="stroke-line" x="820" y="340" width="380" height="64" rx="12" fill="none" stroke-dasharray="5 5"></rect>
+              <text x="844" y="367" class="g-t">{G.external.title}</text>
+              <text x="844" y="389" class="g-s">{G.external.body}</text>
+              <path class="draw-path stroke-ink" pathLength="1" d="M760 220 H812" stroke-width="2" fill="none" marker-end="url(#ah)"></path>
+              <text x="790" y="206" text-anchor="middle" class="g-s">{G.data.readWrite}</text>
+              <path class="stroke-ink" d="M760 350 H790 V372 H812" stroke-width="1.5" stroke-dasharray="5 5" fill="none" marker-end="url(#ah)"></path>
+            </svg>
+            <div class="layers lg:hidden">
+              {
+                G.layers.map((l) => (
+                  <div class:list={['layer', l.tone === 'kernel' && 'layer-kernel']}>
+                    <div class="nm">
+                      {l.title}
+                      <small>{l.body}</small>
+                    </div>
+                    <div class="chips">
+                      {l.chips.map((c) => (
+                        <span class:list={['chip', l.tone === 'out' && 'chip-out']}>{c}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+                </div>
+              )}
+              {s.id === 'detect' && (
+                <div class="l3-fig dt">
+                  <figure class="dt-chart">
+                    <figcaption class="dt-cap">
+                      <b>{G.detect.actor}</b>
+                      {G.detect.unit}
+                    </figcaption>
+                    <svg class="guard" viewBox="0 0 560 250" role="img" aria-labelledby="detect-title">
+                      <title id="detect-title">{G.detect.figureTitle}</title>
+                      <line class="stroke-line" x1="0" x2="560" y1="220" y2="220"></line>
+                      <line class="stroke-primary" x1="0" x2="560" y1={220 - (G.detect.threshold / DETECT_SCALE) * 190} y2={220 - (G.detect.threshold / DETECT_SCALE) * 190} stroke-width="1.5" stroke-dasharray="6 5"></line>
+                      <text x="0" y={212 - (G.detect.threshold / DETECT_SCALE) * 190} class="g-pk">{G.detect.thresholdLabel}</text>
+                      {
+                        G.detect.counts.map((n, i) => {
+                          const h = (Math.min(n, DETECT_SCALE) / DETECT_SCALE) * 190;
+                          const over = n > G.detect.threshold;
+                          const x = 20 + i * 60;
+                          return (
+                            <g>
+                              <rect x={x} y={220 - h} width="40" height={h} rx="4" class={over ? 'fill-primary' : 'fill-dash'} />
+                              {over && <text x={x + 20} y={220 - h - 8} text-anchor="middle" class="g-pk-l">{`${n}${G.detect.countUnit}`}</text>}
+                            </g>
+                          );
+                        })
+                      }
+                      <text x="20" y="244" class="g-s">{G.detect.times[0]}</text>
+                      <text x={20 + (G.detect.counts.length - 1) * 60 + 40} y="244" text-anchor="end" class="g-s">{G.detect.times[1]}</text>
+                    </svg>
+                  </figure>
+                  <div class="dt-alert">
+                    <p class="dt-alert-h">
+                      <span class="dt-sev">{G.detect.alert.severity}</span>
+                      <span class="dt-time">{G.detect.alert.time}</span>
+                    </p>
+                    <b class="dt-title">{G.detect.alert.title}</b>
+                    <p class="dt-body">{G.detect.alert.body}</p>
+                    <span class="dt-status">{G.detect.alert.status}</span>
+                    <span class="dt-actions" aria-hidden="true">
+                      {G.detect.alert.actions.map((a) => (
+                        <span>{a}</span>
+                      ))}
+                    </span>
+                  </div>
+                </div>
+              )}
+              {s.id === 'contain' && (
+                <div class="l3-fig">
+                <svg class="guard hidden lg:block" viewBox="0 0 1200 390" role="img" aria-labelledby="contain-title">
+                  <title id="contain-title">{G.contain.figureTitle}</title>
+                  <rect class="fill-surface stroke-line" x="0" y="10" width="760" height="370" rx="12"></rect>
+                  <text x="20" y="40" class="g-t">{G.contain.orgs[0].name}</text>
+                  <rect class="fill-primary-soft stroke-primary" x="20" y="58" width="440" height="302" rx="10" stroke-width="2.5"></rect>
+                  <text x="40" y="88" class="g-t">{G.contain.orgs[0].projects[0].name}</text>
+                  {
+                    G.contain.apps.map((app, i) => {
+                      const x = 40 + i * 136;
+                      const hit = i === G.contain.hitApp;
+                      return (
+                        <g>
+                          <rect x={x} y="106" width="124" height="56" rx="8" class={hit ? 'fill-primary' : 'fill-surface stroke-line'} stroke-dasharray={hit ? undefined : '4 4'} />
+                          <text x={x + 62} y="139" text-anchor="middle" class={hit ? 'g-tw' : 'g-t'}>{app}</text>
+                        </g>
+                      );
+                    })
+                  }
+                  <text x="378" y="184" text-anchor="middle" class="g-pk">{G.contain.hit}</text>
+                  <text x="40" y="208" class="g-s">{G.contain.appNote}</text>
+                  <rect class="fill-surface stroke-line" x="40" y="226" width="200" height="52" rx="8"></rect>
+                  <text x="140" y="257" text-anchor="middle" class="g-t">{G.contain.parts[0]}</text>
+                  <rect class="fill-surface stroke-line" x="252" y="226" width="188" height="52" rx="8"></rect>
+                  <text x="346" y="257" text-anchor="middle" class="g-t">{G.contain.parts[1]}</text>
+                  <text x="40" y="330" class="g-pk-l">{G.contain.hitNote}</text>
+                  <path class="stroke-primary" d="M440 134 H460" stroke-width="2" stroke-dasharray="4 3" fill="none"></path>
+                  <circle class="fill-surface stroke-primary" cx="470" cy="134" r="11" stroke-width="2"></circle>
+                  <path class="stroke-primary" d="M465 129 L475 139 M475 129 L465 139" stroke-width="2" stroke-linecap="round"></path>
+                  {
+                    [
+                      { x: 480, w: 260, project: G.contain.orgs[0].projects[1] },
+                      { x: 810, w: 370, project: G.contain.orgs[1].projects[0] },
+                    ].map(({ x, w, project }) => {
+                      const half = (w - 52) / 2;
+                      return (
+                        <g>
+                          <rect class="fill-ground" x={x} y="58" width={w} height="302" rx="10" />
+                          <text x={x + 20} y="88" class="g-t">{project.name}</text>
+                          {G.contain.apps.slice(0, 2).map((app, i) => (
+                            <g>
+                              <rect class="fill-surface stroke-line" x={x + 20 + i * (half + 12)} y="106" width={half} height="56" rx="8" stroke-dasharray="4 4" />
+                              <text x={x + 20 + i * (half + 12) + half / 2} y="139" text-anchor="middle" class="g-t">{app}</text>
+                            </g>
+                          ))}
+                          {G.contain.parts.map((part, i) => (
+                            <g>
+                              <rect class="fill-surface stroke-line" x={x + 20 + i * (half + 12)} y="226" width={half} height="52" rx="8" />
+                              <text x={x + 20 + i * (half + 12) + half / 2} y="257" text-anchor="middle" class="g-t">{part}</text>
+                            </g>
+                          ))}
+                          <text x={x + 20} y="330" class="g-s">{G.contain.safe}</text>
+                        </g>
+                      );
+                    })
+                  }
+                  <rect class="stroke-line" x="790" y="10" width="410" height="370" rx="12" fill="none"></rect>
+                  <text x="810" y="40" class="g-t">{G.contain.orgs[1].name}</text>
+                </svg>
+                <div class="cn lg:hidden" role="img" aria-label={G.contain.figureTitle}>
+                  {G.contain.orgs.map((o) => (
+                    <div class="cn-org">
+                      <span class="cn-org-h">{o.name}</span>
+                      <div class="cn-projects">
+                        {o.projects.map((p) => (
+                          <div class:list={['cn-p', p.hit && 'cn-hit']}>
+                            <span class="cn-p-h">{p.name}</span>
+                            <span class="cn-parts">
+                              {G.contain.parts.map((x) => (
+                                <span>{x}</span>
+                              ))}
+                            </span>
+                            {p.hit ? (
+                              <>
+                                <span class="cn-badge">{G.contain.hit}</span>
+                                <span class="cn-note">{G.contain.hitNote}</span>
+                              </>
+                            ) : (
+                              <span class="cn-safe">{G.contain.safe}</span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                </div>
+              )}
+              {s.id === 'restore' && (
+                <div class="l3-fig">
+            <div class="rw">
+              <div class="rewind" aria-hidden="true"><span>{G.restore.rewind}</span></div>
+              <ol class="steps">
+                {
+                  G.restore.steps.map((s) => (
+                    <li class:list={['step', `step-${s.state}`]}>
+                      <div class="snap">
+                        <span class="snap-h">
+                          {G.restore.field}
+                          {s.state === 'restored' && <span class="snap-ok">{G.restore.restored}</span>}
+                        </span>
+                        {G.restore.records.map((r) => (
+                          <span class="snap-r">
+                            <span>{r.name}</span>
+                            {s.state === 'bad' ? (
+                              <span class="v">
+                                <s>{r.ok}</s>
+                                {r.bad}
+                              </span>
+                            ) : (
+                              <span class="v">{r.ok}</span>
+                            )}
+                          </span>
+                        ))}
+                        <span class="snap-more">{G.restore.more}</span>
+                      </div>
+                      <span class="tm">{s.time}</span>
+                      <span class="rail" aria-hidden="true"><span class="dt" /></span>
+                      <b>{s.title}</b>
+                      <span class="bd">{s.body}</span>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+                </div>
+              )}
+              {i < G.slides.length - 1 && (
+                <button type="button" class="link l3-more" data-go={i + 1}>
+                  <span class="t">{`${G.nav.next}: ${G.slides[i + 1].item}`}</span>
+                  <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+              )}
+            </section>
+          ))
+        }
+    </div>
+    <div class="wrap">
+      <p class="more">
+        <a class="link" href={G.more.href}>
+          <span class="t">{G.more.label}</span>
+          <Arrow />
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* 多層防御の図: カードを横に並べ、選んだカードを中央に送る。表示中のカードは、中央に最も近いカードとする */
+  const root = document.getElementById('layers3');
+  const track = root?.querySelector<HTMLElement>('.l3-track');
+  const slides = track ? [...track.querySelectorAll<HTMLElement>('.l3-slide')] : [];
+  const dots = root ? [...root.querySelectorAll<HTMLButtonElement>('.l3-dot')] : [];
+  const arrows = root ? [...root.querySelectorAll<HTMLButtonElement>('.l3-arrow')] : [];
+  const thumb = root?.querySelector<HTMLElement>('.l3-switch .thumb');
+  const placeThumb = () => {
+    const on = dots.find((d) => d.getAttribute('aria-pressed') === 'true');
+    if (!thumb || !on) return;
+    thumb.style.width = `${on.offsetWidth}px`;
+    thumb.style.transform = `translateX(${on.offsetLeft}px)`;
+  };
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const offsetOf = (slide: HTMLElement) => (track ? slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2 : 0);
+  const current = () => {
+    if (!track) return 0;
+    let best = 0;
+    slides.forEach((slide, i) => {
+      if (Math.abs(offsetOf(slide) - track.scrollLeft) < Math.abs(offsetOf(slides[best]) - track.scrollLeft)) best = i;
+    });
+    return best;
+  };
+  const go = (index: number) => {
+    const slide = slides[Math.max(0, Math.min(slides.length - 1, index))];
+    if (track && slide) track.scrollTo({ left: offsetOf(slide), behavior: smooth ? 'smooth' : 'auto' });
+  };
+  const sync = () => {
+    const index = current();
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+    dots.forEach((d, i) => d.setAttribute('aria-pressed', String(i === index)));
+    arrows.forEach((a) => (a.disabled = Number(a.dataset.dir) < 0 ? index === 0 : index === slides.length - 1));
+    placeThumb();
+  };
+  root?.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.go))));
+  arrows.forEach((a) => a.addEventListener('click', () => go(current() + Number(a.dataset.dir))));
+  slides.forEach((slide, i) => slide.addEventListener('click', () => !slide.classList.contains('is-active') && go(i)));
+  let frame = 0;
+  track?.addEventListener('scroll', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(sync);
+  });
+  root?.setAttribute('data-ready', '');
+  if (root) new ResizeObserver(placeThumb).observe(root);
+</script>

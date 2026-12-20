@@ -1,0 +1,97 @@
+---
+/* プライバシーポリシー: privacy.ts の宣言から @ryusenkei/web/legal が本文を組み立てる。条の番号と列挙の記号はここで付ける */
+import { type Paragraph, privacyPolicy } from '@ryusenkei/web/legal';
+import DocPage from '../components/DocPage.astro';
+import Text from '../components/Text.astro';
+import { PRODUCT } from '../config.ts';
+import { PRIVACY_DECLARATION } from '../privacy.ts';
+
+const doc = privacyPolicy(PRIVACY_DECLARATION);
+const CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩';
+const FULL_WIDTH = '０１２３４５６７８９';
+const articleNumber = (n: number) => `第${String(n).replace(/\d/g, (d) => FULL_WIDTH[Number(d)]!)}条`;
+const parts = (p: Paragraph) => (typeof p === 'string' ? [p] : p);
+---
+
+<DocPage
+  title={doc.title}
+  description={`${PRODUCT.name}のWebサイトにおける、利用者の個人情報の取扱いを定めたプライバシーポリシーです。`}
+  dates={{ enacted: doc.enactedOn!, revised: doc.revisedOn }}
+>
+  {
+    doc.intro.map((p) => (
+      <p>
+        {parts(p).map((part) =>
+          typeof part === 'string' ? <Text text={part} /> : 'email' in part ? <a href={`mailto:${part.email}`}>{part.email}</a> : <a href={part.url}>{part.text}</a>,
+        )}
+      </p>
+    ))
+  }
+  {
+    doc.articles.map((a, i) => (
+      <section>
+        <h2>
+          {articleNumber(i + 1)}（{a.title}）
+        </h2>
+        {a.paragraphs.map((p) => (
+          <p>
+            {parts(p).map((part) =>
+              typeof part === 'string' ? <Text text={part} /> : 'email' in part ? <a href={`mailto:${part.email}`}>{part.email}</a> : <a href={part.url}>{part.text}</a>,
+            )}
+          </p>
+        ))}
+        {a.items && (
+          <ol>
+            {a.items.map((item, j) => (
+              <li>
+                <span class="mark">{CIRCLED[j]}</span>
+                <span>
+                  {parts(item).map((part) =>
+                    typeof part === 'string' ? <Text text={part} /> : 'email' in part ? <a href={`mailto:${part.email}`}>{part.email}</a> : <a href={part.url}>{part.text}</a>,
+                  )}
+                </span>
+              </li>
+            ))}
+          </ol>
+        )}
+        {a.bullets && (
+          <ul>
+            {a.bullets.map((b) => (
+              <li>
+                {parts(b).map((part) =>
+                  typeof part === 'string' ? <Text text={part} /> : 'email' in part ? <a href={`mailto:${part.email}`}>{part.email}</a> : <a href={part.url}>{part.text}</a>,
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        {a.after?.map((p) => (
+          <p>
+            {parts(p).map((part) =>
+              typeof part === 'string' ? <Text text={part} /> : 'email' in part ? <a href={`mailto:${part.email}`}>{part.email}</a> : <a href={part.url}>{part.text}</a>,
+            )}
+          </p>
+        ))}
+        {a.table && (
+          <div class="table">
+            <table>
+              <tbody>
+                {a.table.map((row) => (
+                  <tr>
+                    <th scope="row">{row.label}</th>
+                    <td>
+                      {parts(row.value).map((part) =>
+                        typeof part === 'string' ? <Text text={part} /> : 'email' in part ? <a href={`mailto:${part.email}`}>{part.email}</a> : <a href={part.url}>{part.text}</a>,
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    ))
+  }
+</DocPage>
+

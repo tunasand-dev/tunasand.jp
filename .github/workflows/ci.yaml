@@ -1,0 +1,16 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  ci:
+    uses: ryusenkei-inc/toolkit/.github/workflows/reusable-ci.yaml@main
+    with:
+      checks: |
+        pnpm lint:deps
