@@ -8,7 +8,6 @@ Tunasandの公式サイト（[tunasand.jp](https://tunasand.jp)）。Tunasandの
 | --- | --- | --- |
 | [`apps/site`](apps/site) | サイト本体。ページはすべて静的に出力し、Tunasandのホスティングが配信する（アダプター`@tunasand/sdk/astro`、サイトのマニフェスト`tunasand-app.json`） | Astro、Tailwind CSS v4 |
 | `scripts/` | リポジトリの運用（`.env`の操作、デプロイと配信の確認） | Node.js |
-| `scripts/shots/` | ヒーローの製品の画面の撮影（製品のリポジトリのチェックアウトが要る） | Node.js、playwright-core |
 
 ### apps/site
 
@@ -47,7 +46,6 @@ pnpm repo:settings             # GitHub のリポジトリの設定（squash の
 ```
 
 - デプロイ: 手元で`pnpm check --all`を通してから行う。`.env`にサイトのIDとアップロードの鍵（`TUNASAND_APP_ID`、`TUNASAND_INSTALLATION_ID`、`TUNASAND_DEPLOY_KEY`。`.env.example`）を置く。`scripts/deploy.ts`はビルド、成果物の作成（`tunasand site build`）、配置（`tunasand site deploy`）を行う。配置は公開を替えない。Tunasandのワークスペースのsitesの画面でプレビューを確かめて有効化し、`pnpm deploy:check`で本番を確かめる（`scripts/lib/deploy-checks.ts`: ページ、`robots.txt`、`sitemap.xml`、OGの画像、JSON Schema、`www`と末尾のスラッシュの転送）。戻すときは同じ画面で前のデプロイを有効化する
-- ヒーローの画面の撮影: `node scripts/env.ts run TUNASAND_REPO=<製品のリポジトリ> node --import ./scripts/shots/product.mjs scripts/shots/hero.mjs`。見本のデータ（架空の会社の取引先と案件）を手元の一時的なDBに入れ、製品を同じプロセスで動かして撮る。出力の`kpi.png`を`apps/site/src/assets/top/hero-kpi.png`に置く
 - コミットメッセージは`.githooks/commit-msg`、pushの前の検査は`.githooks/pre-push`（`pnpm check`）。どちらも`pnpm install`の`prepare`で有効になる
 - CI: `main`行きのreadyのPRで、toolkitの再利用可能なワークフロー（型検査、テスト、prose-lint、依存の向き、秘密値の検査、PRのタイトル）を実行する
 - Dependabotは使わない（`package.json`の`"ryusenkei": { "dependabot": false }`）。依存は手元で`pnpm update`して更新する
