@@ -1,0 +1,25 @@
+---
+import { Picture } from 'astro:assets';
+import hero from '../../assets/top/hero-kpi.png';
+import { PRODUCT } from '../../config.ts';
+import { SITE_CTA } from '../../site.ts';
+import { TOP_HERO } from '../../top.ts';
+import Arrow from '../Arrow.astro';
+---
+
+<section id="hero" class="pt-[clamp(40px,6vw,96px)]">
+  <div class="gutter relative z-10 text-center">
+    <p class="sub">{PRODUCT.category}</p>
+    <h1 class="h-display">{TOP_HERO.title[0]}<br class="sm:hidden" />{TOP_HERO.title[1]}</h1>
+    <p class="lead mx-auto mt-6">{TOP_HERO.lead[0]}<br class="hidden md:inline" />{TOP_HERO.lead[1]}</p>
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <a class="btn btn-primary" href={SITE_CTA.href}>{SITE_CTA.long}<Arrow /></a>
+      <a class="btn btn-secondary" href={TOP_HERO.secondary.href}>{TOP_HERO.secondary.label}</a>
+    </div>
+  </div>
+  <div class="hero-shot gutter">
+    <div class="hero-frame">
+      <Picture src={hero} widths={[1200, 2400]} sizes="(min-width: 1248px) 1200px, 100vw" formats={['avif']} fallbackFormat="webp" alt={TOP_HERO.figureAlt} fetchpriority="high" loading="eager" />
+    </div>
+  </div>
+</section>

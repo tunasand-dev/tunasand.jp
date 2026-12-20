@@ -1,0 +1,182 @@
+---
+import Arrow from '../components/Arrow.astro';
+import Icon from '../components/Icon.astro';
+import Join from '../components/Join.astro';
+import SectionHead from '../components/SectionHead.astro';
+import SecurityFigure from '../components/SecurityFigure.astro';
+import SiteLayout from '../components/SiteLayout.astro';
+import { CONTACT, PRODUCT } from '../config.ts';
+import { SECURITY_PAGE } from '../security.ts';
+import { breadcrumbNode } from '../structured-data.ts';
+import '../styles/security.css';
+
+const P = SECURITY_PAGE;
+const T = P.threats;
+const E = P.elements;
+const report = P.contact.items[0];
+const reportMailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(report.mailSubject)}`;
+---
+
+<SiteLayout title={`${P.meta.title} | ${PRODUCT.name}`} description={P.meta.description} jsonLd={[breadcrumbNode(P.meta.title)]}>
+  <section class="band band-first">
+    <div class="wrap">
+      <div class="sec-head mb-0" data-reveal>
+        <p class="sub">{P.hero.sub}</p>
+        <h1 class="h-section">{P.hero.title}</h1>
+        <p class="lead">{P.hero.lead}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="elements" class="band scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={E.sub} title={E.title} lead={E.lead} />
+      {
+        [E.core, E.more].map((group, g) => (
+          <div class:list={['el', g === 0 ? 'el-core' : 'el-more']} data-reveal>
+            {group.map((x) => (
+              <div class="card">
+                <span class="el-ic"><Icon name={x.icon} sizePx={g === 0 ? 32 : 24} /></span>
+                <h3>{x.title}</h3>
+                <p class="desc">{x.body}</p>
+                <p class="el-m">{x.measure}</p>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="path" class="band sec-strong scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.path.sub} title={P.path.title} lead={P.path.lead} />
+      <div class="panel pp" data-reveal>
+        <div class="pp-head" aria-hidden="true">
+          <span></span>
+          <span>{P.path.labels.plain}</span>
+          <span>{P.path.labels.tech}</span>
+        </div>
+        <ol class="pp-list">
+          {
+            P.path.nodes.map((n) => (
+              <li class:list={['pp-node', 'key' in n && n.key && 'pp-key']}>
+                <span class="pp-dot" aria-hidden="true"><Icon name={n.icon} sizePx={24} /></span>
+                <b class="pp-title">{n.title}</b>
+                <span class="pp-plain">{n.plain}</span>
+                <span class="pp-tech">{n.tech}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  {
+    P.layers.map((l, i) => (
+      <section id={`layer-${l.id}`} class="band scroll-mt-24">
+        <div class="wrap sl">
+          <div class="sl-head" data-reveal>
+            <span class="sl-n">{String(i + 1).padStart(2, '0')}</span>
+            <p class="sl-item">{l.item}</p>
+            <h2 class="h-card sl-title">{l.title}</h2>
+          </div>
+          <div class="sl-body" data-reveal>
+            <div class="panel sf-panel"><SecurityFigure id={l.id} /></div>
+            <div class="sl-tech">
+              <p class="sl-tech-h">{P.techLabel}</p>
+              <ul class="sl-list">
+                {l.measures.map((m) => (
+                  <li>
+                    <b>{m.title}</b>
+                    <span>{m.body}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section id="threats" class="band scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={T.sub} title={T.title} lead={T.lead} />
+      <div class="panel tm" role="table" aria-label={T.title} data-reveal>
+        <div class="tm-row tm-headrow" role="row">
+          <span class="tm-corner" role="columnheader"></span>
+          {T.layers.map((l, i) => <span class="tm-layer" role="columnheader"><span class="n">{String(i + 1).padStart(2, '0')}</span>{l}</span>)}
+        </div>
+        {
+          T.rows.map((r) => (
+            <div class="tm-row" role="row">
+              <div class="tm-threat" role="rowheader">
+                <b>{r.title}</b>
+                <span>{r.body}</span>
+              </div>
+              {r.cells.map((c, i) => (
+                <div class:list={['tm-cell', !c && 'tm-none']} role="cell" data-layer={T.layers[i]}>
+                  {c ?? T.none}
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="limits" class="band sec-strong scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.limits.sub} title={P.limits.title} lead={P.limits.lead} />
+      <div class="panel" data-reveal>
+        <table class="lm">
+          <thead>
+            <tr>
+              <th scope="col">{P.limits.labels.limit}</th>
+              <th scope="col">{P.limits.labels.client}</th>
+              <th scope="col">{P.limits.labels.tunasand}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              P.limits.items.map((x) => (
+                <tr>
+                  <th scope="row">
+                    <span class="lm-name">
+                      <span class="lm-ic"><Icon name={x.icon} sizePx={24} /></span>
+                      <span><b>{x.title}</b><small>{x.body}</small></span>
+                    </span>
+                  </th>
+                  <td data-label={P.limits.labels.client}>{x.client}</td>
+                  <td class:list={[!x.tunasand && 'lm-none']} data-label={P.limits.labels.tunasand}>{x.tunasand ?? P.limits.none}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band sec-weak scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.contact.sub} title={P.contact.title} />
+      <div class="grid gap-3 md:grid-cols-2" data-reveal>
+      <div class="card">
+          <h3 class="h-card">{report.title}</h3>
+          <p class="desc">{report.body}</p>
+          <a class="link mt-5" href={reportMailto}><span class="t">{report.cta}</span><Arrow /></a>
+      </div>
+        <div class="card">
+          <h3 class="h-card tl"><span class="tx">{P.contact.items[1].title}</span><span class="badge badge-line">{P.contact.items[1].soon}</span></h3>
+          <p class="desc">{P.contact.items[1].body}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Join />
+</SiteLayout>

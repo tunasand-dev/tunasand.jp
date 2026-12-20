@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+
+# 公開から2日未満のバージョンは解決しない
+minimumReleaseAge: 2880
+minimumReleaseAgeExclude:
+  - "@ryusenkei/*"
+  - "@tunasand/*"
+
+# install スクリプトを許可する依存（ネイティブのバイナリの取得）
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

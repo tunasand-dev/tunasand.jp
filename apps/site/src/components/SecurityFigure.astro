@@ -1,0 +1,105 @@
+---
+/* セキュリティのページの、段ごとの図（防御、検知、封じ込め、復元）。狭い画面でも文字を読めるように、小さい座標で描いて拡大する */
+import { SECURITY_FIGURES } from '../security.ts';
+import { TOP_ICONS, type TopIcon } from './icons.ts';
+
+type Props = { id: 'defense' | 'detect' | 'contain' | 'restore' };
+
+const { id } = Astro.props;
+const F = SECURITY_FIGURES;
+const titleId = `fig-${id}`;
+const ACTOR_ICONS = ['user', 'ai', 'plug', 'key'] as const satisfies readonly TopIcon[];
+const actorY = (i: number) => 38 + i * 58;
+const PROJECTS = [
+  { x: 10, y: 10 },
+  { x: 250, y: 10 },
+  { x: 10, y: 132 },
+  { x: 250, y: 132 },
+] as const;
+---
+
+<svg class="sf" viewBox="0 0 480 250" role="img" aria-labelledby={titleId}>
+  <title id={titleId}>{F[id].alt}</title>
+  {
+    id === 'defense' && (
+      <>
+        <rect x="228" y="10" width="64" height="230" rx="12" class="sf-pink" />
+        <g class="sf-icon-w" transform="translate(242 107) scale(1.5)" set:html={TOP_ICONS.shield} />
+        {F.defense.actors.map((a, i) => (
+          <>
+            <circle cx="24" cy={actorY(i)} r="18" class="sf-soft" />
+            <g class="sf-icon" transform={`translate(12 ${actorY(i) - 12})`} set:html={TOP_ICONS[ACTOR_ICONS[i]!]} />
+            <text x="52" y={actorY(i) + 5} class="sf-t">{a.label}</text>
+            <path d={`M176 ${actorY(i)} H${a.pass ? 228 : 208}`} class={a.pass ? 'sf-line' : 'sf-line-p'} />
+            {a.pass ? (
+              <path d={`M292 ${actorY(i)} H380`} class="sf-line" />
+            ) : (
+              <path d={`M204 ${actorY(i) - 7} l14 14 m0 -14 l-14 14`} class="sf-x" />
+            )}
+          </>
+        ))}
+        <rect x="380" y="46" width="92" height="140" rx="12" class="sf-box" />
+        <g class="sf-icon" transform="translate(408 76) scale(1.5)" set:html={TOP_ICONS.db} />
+        <text x="426" y="146" text-anchor="middle" class="sf-t">{F.defense.data}</text>
+      </>
+    )
+  }
+  {
+    id === 'detect' && (
+      <>
+        <line x1="10" x2="470" y1="216" y2="216" class="sf-axis" />
+        <line x1="10" x2="470" y1="110" y2="110" class="sf-dash-p" />
+        <text x="10" y="102" class="sf-p">{F.detect.threshold}</text>
+        <path d="M10 196 L46 188 L82 198 L118 184 L154 194 L190 186 L226 196 L262 180" class="sf-plot" />
+        <path d="M262 180 L316 46" class="sf-plot-p" />
+        <path d="M316 46 V216 H470" class="sf-dash" />
+        <circle cx="316" cy="46" r="7" class="sf-pink" />
+        <rect x="336" y="24" width="134" height="52" rx="10" class="sf-pink" />
+        <g class="sf-icon-w" transform="translate(346 38)" set:html={TOP_ICONS.bell} />
+        <text x="376" y="56" class="sf-w">{F.detect.alert}</text>
+        <text x="393" y="204" text-anchor="middle" class="sf-t">{F.detect.paused}</text>
+        <text x="10" y="240" class="sf-s">{F.detect.axis}</text>
+      </>
+    )
+  }
+  {
+    id === 'contain' && (
+      <>
+        {PROJECTS.map((p, i) => (
+          <>
+            <rect x={p.x} y={p.y} width="220" height="108" rx="12" class={i === 0 ? 'sf-hit' : 'sf-box'} />
+            <text x={p.x + 14} y={p.y + 26} class="sf-t">{F.contain.projects[i]}</text>
+            <g class={i === 0 ? 'sf-icon-p' : 'sf-icon'} transform={`translate(${p.x + 14} ${p.y + 42}) scale(1.3)`} set:html={TOP_ICONS.db} />
+            <g class={i === 0 ? 'sf-icon-p' : 'sf-icon'} transform={`translate(${p.x + 58} ${p.y + 42}) scale(1.3)`} set:html={TOP_ICONS.key} />
+            <text x={p.x + 14} y={p.y + 96} class={i === 0 ? 'sf-p' : 'sf-s'}>{i === 0 ? F.contain.hit : F.contain.safe}</text>
+          </>
+        ))}
+        <path d="M190 62 H230" class="sf-line-p" />
+        <path d="M190 62 V118" class="sf-line-p" />
+        <circle cx="190" cy="62" r="10" class="sf-pink" />
+        <circle cx="240" cy="62" r="11" class="sf-mark" />
+        <path d="M235 57 l10 10 m0 -10 l-10 10" class="sf-x" />
+        <circle cx="190" cy="125" r="11" class="sf-mark" />
+        <path d="M185 120 l10 10 m0 -10 l-10 10" class="sf-x" />
+      </>
+    )
+  }
+  {
+    id === 'restore' && (
+      <>
+        <path d="M10 112 H170" class="sf-plot" />
+        <path d="M170 112 V176 H320" class="sf-plot-p" />
+        <path d="M320 176 V112 H470" class="sf-plot" />
+        <path d="M320 92 C320 34,150 34,150 86" class="sf-line-p" />
+        <path d="M143 80 L150 94 L157 80 Z" class="sf-pink" />
+        <text x="235" y="36" text-anchor="middle" class="sf-p">{F.restore.rewind}</text>
+        <text x="10" y="102" class="sf-t">{F.restore.normal}</text>
+        <text x="245" y="168" text-anchor="middle" class="sf-p">{F.restore.broken}</text>
+        <text x="470" y="102" text-anchor="end" class="sf-t">{F.restore.restored}</text>
+        <line x1="10" x2="470" y1="212" y2="212" class="sf-axis" />
+        {Array.from({ length: 20 }, (_, i) => <circle cx={18 + i * 24} cy="212" r="4" class={i >= 7 && i <= 12 ? 'sf-pink' : 'sf-ink'} />)}
+        <text x="10" y="240" class="sf-s">{F.restore.log}</text>
+      </>
+    )
+  }
+</svg>

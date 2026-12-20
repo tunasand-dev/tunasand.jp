@@ -1,0 +1,172 @@
+---
+/* 全ページの枠: head、ヘッダー、フッター、段の出現とタブの動き */
+import '../styles/site.css';
+import { canonicalUrl, jsonLdGraph, jsonLdText, metaTags, type JsonLd } from '@ryusenkei/web/seo';
+import logo from '../assets/brand/logo.svg?raw';
+import { PRODUCT, SITE_URL } from '../config.ts';
+import { SITE_CTA, SITE_FOOTER, SITE_LABELS, SITE_NAV } from '../site.ts';
+import { organizationNode } from '../structured-data.ts';
+
+type Props = {
+  title: string;
+  description: string;
+  /** 検索結果に載せない（canonical と構造化データを出さない） */
+  noindex?: boolean;
+  jsonLd?: readonly JsonLd[];
+};
+
+const { title, description, noindex = false, jsonLd = [] } = Astro.props;
+const site = new URL(SITE_URL);
+const tags = metaTags({
+  title,
+  description,
+  canonical: canonicalUrl(site, Astro.url.pathname),
+  noindex,
+  siteName: PRODUCT.name,
+  image: { url: new URL('/og.png', site).href, width: 1200, height: 630 },
+});
+const structured = noindex ? null : jsonLdText(jsonLdGraph([organizationNode(), ...jsonLd]));
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#efefef" />
+    {tags.map((t) => (t.tag === 'title' ? <title>{t.text}</title> : t.tag === 'meta' ? <meta {...t.attrs} /> : <link {...t.attrs} />))}
+    {structured && <script type="application/ld+json" set:html={structured} />}
+    <link rel="preload" href="/fonts/noto-sans-jp.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <header class="header-pad sticky top-0 z-30 bg-ground/90 backdrop-blur">
+      <div class="flex h-(--h-header) items-center gap-1">
+        <a href="/" class="mr-auto flex min-h-12 items-center gap-3 no-underline" aria-label={PRODUCT.name}>
+          <span class="block h-6 md:h-7 [&>svg]:h-full [&>svg]:w-auto" aria-hidden="true" set:html={logo} />
+          <span class="hidden border-l border-line py-1 pl-3 text-[11px] leading-none font-bold whitespace-nowrap text-muted md:block">{PRODUCT.category}</span>
+        </a>
+        <nav class="hidden items-center lg:flex" aria-label={SITE_LABELS.siteNav}>
+          {SITE_NAV.map((n) => <a class="navlink" href={n.href}>{n.label}</a>)}
+        </nav>
+        <a class="btn btn-primary btn-sm ml-2" href={SITE_CTA.href}>{SITE_CTA.short}</a>
+        <button id="menu-btn" type="button" class="ml-1 grid size-12 place-items-center rounded-lg lg:hidden" aria-expanded="false" aria-controls="menu" aria-label={SITE_LABELS.menu}>
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <nav id="menu" hidden class="pb-4 lg:hidden" aria-label={SITE_LABELS.menu}>
+        <div class="grid grid-cols-2 gap-1">{SITE_NAV.map((n) => <a class="navlink" href={n.href}>{n.label}</a>)}</div>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="band band-first pb-10">
+      <div class="wrap">
+        <a href="/" class="flex min-h-12 w-fit items-center no-underline" aria-label={PRODUCT.name}>
+          <span class="block h-9 [&>svg]:h-full [&>svg]:w-auto" aria-hidden="true" set:html={logo} />
+        </a>
+        <div class="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+          {
+            SITE_FOOTER.groups.map((g) => (
+              <div class="flex flex-col items-start">
+                <span class="mb-2 text-sm font-bold">{g.title}</span>
+                {g.links.map((l) =>
+                  'href' in l && l.href ? (
+                    <a href={l.href} class="flex min-h-10 items-center text-[15px] text-muted no-underline hover:text-ink hover:underline">
+                      {l.label}
+                    </a>
+                  ) : (
+                    <span class="flex min-h-10 items-center gap-2 text-[15px] text-muted">
+                      {l.label}
+                      <small class="text-xs">{SITE_FOOTER.soon}</small>
+                    </span>
+                  ),
+                )}
+              </div>
+            ))
+          }
+        </div>
+        <div class="mt-14 border-t border-rule pt-6 text-[13px] text-muted">© {year} RYUSENKEI</div>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.getElementById('menu-btn');
+      const menu = document.getElementById('menu');
+      if (menuButton && menu) {
+        menuButton.addEventListener('click', () => {
+          const open = menuButton.getAttribute('aria-expanded') !== 'true';
+          menuButton.setAttribute('aria-expanded', String(open));
+          menu.hidden = !open;
+        });
+        menu.addEventListener('click', (e) => {
+          if (!(e.target instanceof Element) || !e.target.closest('a')) return;
+          menuButton.setAttribute('aria-expanded', 'false');
+          menu.hidden = true;
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (records) => {
+          for (const record of records) {
+            if (!record.isIntersecting) continue;
+            record.target.classList.add('in');
+            observer.unobserve(record.target);
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
+      );
+      for (const el of document.querySelectorAll('[data-reveal]')) observer.observe(el);
+
+      /* タブ: 選んだタブの中身だけを見せる。左右の矢印のキーで移る */
+      for (const list of document.querySelectorAll<HTMLElement>('[role="tablist"]')) {
+        const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')];
+        /* 下線のタブ: 選んだタブの下へ線を滑らせる */
+        const ink = list.classList.contains('tabs-line') ? list.appendChild(document.createElement('span')) : null;
+        const placeInk = () => {
+          const on = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+          if (!ink || !on) return;
+          ink.style.width = `${on.offsetWidth}px`;
+          ink.style.transform = `translateX(${on.offsetLeft}px)`;
+        };
+        if (ink) {
+          ink.className = 'tab-ink';
+          ink.setAttribute('aria-hidden', 'true');
+          list.dataset.ink = '';
+          new ResizeObserver(placeInk).observe(list);
+        }
+        const pick = (tab: HTMLElement) => {
+          for (const t of tabs) {
+            const on = t === tab;
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+            if (panel) panel.hidden = !on;
+          }
+          placeInk();
+          list.dispatchEvent(new CustomEvent('tab-change', { detail: { index: tabs.indexOf(tab), id: tab.dataset.tab } }));
+        };
+        tabs.forEach((tab, i) => {
+          tab.addEventListener('click', () => pick(tab));
+          tab.addEventListener('keydown', (e) => {
+            const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (!step) return;
+            const next = tabs[(i + step + tabs.length) % tabs.length]!;
+            pick(next);
+            next.focus();
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

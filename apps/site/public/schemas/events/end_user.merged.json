@@ -1,0 +1,18 @@
+{
+  "$id": "https://tunasand.jp/schemas/events/end_user.merged.json",
+  "title": "end_user.merged",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "end_user_id": {
+      "type": "string"
+    },
+    "merged_end_user_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "end_user_id",
+    "merged_end_user_id"
+  ]
+}

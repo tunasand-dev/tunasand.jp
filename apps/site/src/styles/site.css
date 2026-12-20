@@ -1,0 +1,3 @@
+/* 全ページの見た目: 土台と部品は base.css */
+@import 'tailwindcss';
+@import './base.css';

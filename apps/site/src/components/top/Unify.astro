@@ -1,0 +1,84 @@
+---
+import mark from '../../assets/brand/mark.svg?raw';
+import { TOP_LABELS, TOP_UNIFY } from '../../top.ts';
+import Icon from '../Icon.astro';
+import SectionHead from '../SectionHead.astro';
+
+const U = TOP_UNIFY;
+---
+
+<section id="unify" class="band">
+  <div class="wrap">
+    <SectionHead sub={U.sub} title={U.title} />
+    <div class="uni mb-12" data-reveal>
+      <figure class="uni-side uni-them">
+        <figcaption class="uni-cap">{U.them.label}</figcaption>
+        <div class="uni-row">
+          {
+            U.them.services.map((s) => (
+              <div class="silo">
+                <span class="uni-box">{s}</span>
+                <span class="uni-db">
+                  {U.shared.map((x) => (
+                    <Icon name={x.icon} sizePx={14} stroke={1.8} />
+                  ))}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+        <p class="uni-note">{U.them.note}</p>
+        <p class="uni-num"><b>{U.them.count}</b><small>{U.place.unit}</small><span>{U.place.label}</span></p>
+      </figure>
+      <figure class="uni-side uni-us">
+        <figcaption class="uni-cap"><span class="block size-5 [&>svg]:size-full" aria-hidden="true" set:html={mark} />{U.us.label}</figcaption>
+        <div>
+          <div class="uni-row">{U.us.apps.map((a) => <div class="on-base"><span class="uni-box">{a}</span></div>)}</div>
+          <div class="uni-base">
+            {
+              U.shared.map((x) => (
+                <span>
+                  <Icon name={x.icon} sizePx={18} stroke={1.8} />
+                  {x.label}
+                </span>
+              ))
+            }
+          </div>
+        </div>
+        <p class="uni-note">{U.us.note}</p>
+        <p class="uni-num"><b>{U.us.count}</b><small>{U.place.unit}</small><span>{U.place.label}</span></p>
+      </figure>
+    </div>
+    <div class="overflow-x-auto" data-reveal>
+      <table class="tbl tbl-compare min-w-[680px]">
+        <thead>
+          <tr>
+            <th scope="col" class="w-[16%]"><span class="sr-only">{TOP_LABELS.tableItem}</span></th>
+            <th scope="col" class="w-[38%]">{U.them.label}</th>
+            <th scope="col"><span class="inline-flex items-center gap-2"><span class="block size-6 [&>svg]:size-full" aria-hidden="true" set:html={mark} />{U.us.label}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            U.rows.map((r) => (
+              <tr>
+                <th scope="row">
+                  <span class="tx">{r.item}</span>
+                </th>
+                <td class="them">
+                  <span class="tx">{r.them}</span>
+                </td>
+                <td class="us">
+                  <span class="tl">
+                    <span class="tx">{r.us}</span>
+                    <span class="badge badge-primary">{r.badge}</span>
+                  </span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

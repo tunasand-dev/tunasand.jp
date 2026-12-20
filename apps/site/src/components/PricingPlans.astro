@@ -1,0 +1,129 @@
+---
+import { CONTACT } from '../config.ts';
+import { PRICING, type Plan } from '../pricing.ts';
+import { SITE_CTA } from '../site.ts';
+import Arrow from './Arrow.astro';
+
+const P = PRICING;
+const YEARLY_MONTHS = 10;
+const fmt = (n: number) => n.toLocaleString('ja-JP');
+const yearlyPerMonth = (yen: number) => Math.floor((yen * YEARLY_MONTHS) / 12);
+const gridClass = (n: number) => (n === 2 ? 'plans plans-2' : n === 3 ? 'plans plans-3' : 'plans');
+const isPaid = (p: Plan): p is Plan & { priceYen: number } => typeof p.priceYen === 'number' && p.priceYen > 0;
+---
+
+<div id="pricing-box" data-bill="m" data-reveal>
+  <p class="plans-unit"><b>{P.unit.head}</b>{P.unit.body}</p>
+  <div class="folder-bar">
+    <div role="tablist" aria-label={P.title} class="folder-tabs" id="pricing-tabs">
+      {
+        P.tabs.map((t, i) => (
+          <button type="button" role="tab" class="folder-tab" id={`ptab-${t.id}`} data-tab={t.id} data-billing={String(t.billing)} aria-controls={`pp-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            {t.label}
+          </button>
+        ))
+      }
+    </div>
+    <div class="switch" role="group" aria-label={P.billing.label}>
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-b="m" aria-pressed="true">{P.billing.monthly}</button>
+      <button type="button" data-b="y" aria-pressed="false">{P.billing.yearly}<span class="badge badge-primary">{P.billing.yearlyBadge}</span></button>
+    </div>
+  </div>
+  <div class="folder-panel" id="pricing-panel">
+    {
+      P.tabs.map((t, i) => (
+        <div role="tabpanel" id={`pp-${t.id}`} aria-labelledby={`ptab-${t.id}`} hidden={i !== 0}>
+          <div class={gridClass(t.plans.length)}>
+            {t.plans.map((p: Plan) => (
+              <div class="plan">
+                <h3>
+                  <span class="tx">{p.name}</span>
+                  {p.badge && <span class="badge">{p.badge}</span>}
+                </h3>
+                <p class="for">{p.audience.map((line, k) => (k === 0 ? line : [<br />, line]))}</p>
+                {isPaid(p) ? (
+                  <>
+                    <p class="price">
+                      <span class="pv pv-m">
+                        {fmt(p.priceYen)}
+                        <small>{P.perMonth}</small>
+                      </span>
+                      <span class="pv pv-y" aria-hidden="true">
+                        {fmt(yearlyPerMonth(p.priceYen))}
+                        <small>{P.perMonth}</small>
+                      </span>
+                    </p>
+                    <p class="note">
+                      <span class="note-m">{[p.note, P.monthlyNote(fmt(yearlyPerMonth(p.priceYen)))].filter(Boolean).join('。')}</span>
+                      <span class="note-y">{P.yearlyNote(fmt(p.priceYen * YEARLY_MONTHS))}</span>
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p class="price">
+                      {typeof p.priceYen === 'number' ? fmt(p.priceYen) : p.priceYen}
+                      {typeof p.priceYen === 'number' && <small>{P.perMonth}</small>}
+                    </p>
+                    <p class="note">{p.note}</p>
+                  </>
+                )}
+                <dl>
+                  {p.specs.map(([k, v]) => (
+                    <>
+                      <dt>{k}</dt>
+                      <dd>{v}</dd>
+                    </>
+                  ))}
+                </dl>
+                {p.includes && (
+                  <p class="inc">
+                    <b>{P.includesLabel}</b>
+                    {p.includes}
+                  </p>
+                )}
+                <a class:list={['btn', p.featured ? 'btn-primary' : 'btn-secondary']} href={typeof p.priceYen === 'number' ? SITE_CTA.href : `mailto:${CONTACT.email}`}>
+                  {typeof p.priceYen === 'number' ? P.apply : P.consult}
+                  <Arrow />
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <p class="m-0 mt-6 text-center text-[13px] text-muted">{P.note}</p>
+</div>
+
+<script>
+  /* 月払いと年払いの切り替え: 黒いつまみを選んだ側へ滑らせ、値の表示は CSS が data-bill で切り替える */
+  const box = document.getElementById('pricing-box');
+  const bill = box?.querySelector<HTMLElement>('.switch');
+  const thumb = bill?.querySelector<HTMLElement>('.thumb');
+  const panel = document.getElementById('pricing-panel');
+  const options = bill ? [...bill.querySelectorAll<HTMLButtonElement>('button')] : [];
+  const place = () => {
+    const on = options.find((o) => o.getAttribute('aria-pressed') === 'true');
+    if (!on || !thumb) return;
+    thumb.style.width = `${on.offsetWidth}px`;
+    thumb.style.transform = `translateX(${on.offsetLeft}px)`;
+  };
+  for (const option of options) {
+    option.addEventListener('click', () => {
+      if (!box) return;
+      box.dataset.bill = option.dataset.b ?? 'm';
+      for (const o of options) o.setAttribute('aria-pressed', String(o === option));
+      for (const price of box.querySelectorAll('.pv')) price.setAttribute('aria-hidden', String(!price.classList.contains(box.dataset.bill === 'y' ? 'pv-y' : 'pv-m')));
+      place();
+    });
+  }
+  if (bill) new ResizeObserver(place).observe(bill);
+  place();
+  document.getElementById('pricing-tabs')?.addEventListener('tab-change', (e) => {
+    const { index } = (e as CustomEvent<{ index: number }>).detail;
+    const tab = document.querySelectorAll<HTMLElement>('#pricing-tabs [role="tab"]')[index];
+    bill?.classList.toggle('off', tab?.dataset.billing !== 'true');
+    panel?.classList.toggle('not-first', index > 0);
+  });
+</script>

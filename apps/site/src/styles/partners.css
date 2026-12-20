@@ -1,0 +1,128 @@
+/* パートナーのページに固有の図（土台と部品は site.css） */
+/* 層の順を site.css（Tailwind）と同じに固定する */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* プログラムのカード: 大きな数字で条件を示す */
+  .pg-title { font-size: clamp(24px, 2.4vw, 32px); }
+  .pg-num { margin: var(--sp-5) 0 0; padding-top: var(--sp-5); border-top: var(--rule-dash); display: flex; align-items: baseline; gap: var(--sp-3); }
+  .pg-num b { font-size: clamp(48px, 5vw, 72px); font-weight: 900; line-height: 1; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+  .pg-num span { font-size: var(--fs-small); font-weight: 700; color: var(--color-muted); }
+
+  /* 商流: 左の導入先から右上の Tunasand へ利用料、Tunasand から右下の導入パートナーへ紹介報酬、導入パートナーから導入先へ対価の請求 */
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto 88px auto; }
+  .flow-node { display: grid; gap: 4px; align-content: center; justify-items: center; padding: var(--sp-5); border-radius: var(--r-md); text-align: center; box-shadow: inset 0 0 0 1px var(--color-line); }
+  .flow-node b { font-size: var(--fs-h-card); font-weight: 900; line-height: var(--lh-head); }
+  .flow-node span { font-size: var(--fs-caption); color: var(--color-muted); }
+  .flow-brand { display: inline-flex; align-items: center; gap: var(--sp-2); }
+  .flow-mark { display: block; width: 28px; height: 28px; }
+  .flow-mark svg { display: block; width: 100%; height: 100%; }
+  .flow-client { grid-column: 1; grid-row: 1 / 4; box-shadow: inset 0 0 0 2px var(--color-ink); }
+  .flow-tunasand { grid-column: 3; grid-row: 1; box-shadow: inset 0 0 0 2px var(--color-primary); }
+  .flow-partner { grid-column: 3; grid-row: 3; }
+  .flow-arrow { position: relative; display: flex; align-items: center; justify-content: center; font-size: var(--fs-caption); font-weight: 700; white-space: nowrap; }
+  .flow-arrow > span { position: relative; z-index: 1; padding: 0 8px var(--ui-nudge); background: var(--color-surface); }
+  .flow-arrow::before { content: ''; position: absolute; background: currentColor; }
+  .flow-arrow::after { content: ''; position: absolute; border: 6px solid transparent; }
+  /* 横の矢印（利用料は右へ、対価は左へ） */
+  .flow-fee, .flow-work { grid-column: 2; margin-inline: var(--sp-3); }
+  .flow-fee { grid-row: 1; }
+  .flow-work { grid-row: 3; color: var(--color-muted); }
+  .flow-fee::before, .flow-work::before { left: 0; right: 0; top: 50%; height: 2px; }
+  .flow-fee::after { right: -2px; top: calc(50% - 5px); border-left: 10px solid currentColor; border-right: 0; }
+  .flow-work::after { left: -2px; top: calc(50% - 5px); border-right: 10px solid currentColor; border-left: 0; }
+  /* 縦の矢印（紹介報酬は下へ） */
+  .flow-reward { grid-column: 3; grid-row: 2; color: var(--color-primary); }
+  .flow-reward::before { top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; }
+  .flow-reward::after { bottom: -2px; left: calc(50% - 6px); border-top: 10px solid currentColor; border-bottom: 0; }
+
+  /* 売上の積み上げ: 凡例と、初年度と2年目以降の2本の棒 */
+  .rv { display: grid; gap: var(--sp-5); box-shadow: inset 0 0 0 2px var(--color-primary); }
+  .rv-head .h-sub { margin-bottom: var(--sp-2); }
+  .rv-head p { margin: 0; color: var(--color-muted); }
+  .rv-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-grid); }
+  .rv-legend li { position: relative; display: grid; gap: 2px; padding: var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + 18px); border-radius: var(--r-md); background: var(--color-ground); }
+  .rv-legend li::before { content: ''; position: absolute; left: var(--sp-4); top: calc(var(--sp-4) + 6px); width: 12px; height: 12px; border-radius: 3px; }
+  .rv-build::before { background: var(--color-primary); }
+  .rv-care::before { background: var(--color-ink); }
+  .rv-reward::before { background: var(--color-toast); }
+  .rv-legend b { font-size: var(--fs-small); }
+  .rv-amount { font-size: clamp(22px, 2vw, 28px); font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .rv-who { font-size: var(--fs-caption); color: var(--color-muted); }
+  .rv-chart { display: grid; gap: var(--sp-4); }
+  .rv-row { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) minmax(0, 7em); align-items: center; gap: var(--sp-4); }
+  .rv-t { font-size: var(--fs-small); font-weight: 700; }
+  .rv-bar { display: block; width: 100%; height: 56px; }
+  .rv-total { font-size: clamp(22px, 2.2vw, 28px); font-weight: 900; font-variant-numeric: tabular-nums; }
+  .rv-scale { margin: 0; padding-top: var(--sp-4); border-top: var(--rule-dash); font-size: var(--fs-h-card); font-weight: 900; }
+
+  /* 案件のアプリから製品へ: 配布の範囲が広がる3段 */
+  .ap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-grid); }
+  .ap li { display: grid; gap: var(--sp-2); align-content: start; padding: var(--sp-5); border-radius: var(--r-md); background: var(--color-ground); }
+  .ap .ap-last { background: var(--color-surface); box-shadow: inset 0 0 0 2px var(--color-primary); }
+  .ap-n { font-size: var(--fs-caption); font-weight: 700; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+  .ap b { font-size: var(--fs-h-card); font-weight: 900; }
+  .ap dl { margin: var(--sp-2) 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); font-size: var(--fs-small); }
+  .ap dt { color: var(--color-muted); }
+  .ap dd { margin: 0; font-weight: 700; }
+
+  /* 認定パートナーの条件 */
+  .cert-cond { box-shadow: inset 0 0 0 1px var(--color-line); background: transparent; }
+  .cert-cond ul { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--fs-small); font-weight: 700; }
+  .cert-cond li { position: relative; padding-left: 18px; }
+  .cert-cond li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); }
+
+  /* 構築から運用まで: 段階を横に、所有、立場、契約、報酬の変化を行に並べる */
+  .ho { display: grid; gap: var(--sp-5); }
+  .ho-grid { display: grid; grid-template-columns: minmax(0, 12em) repeat(3, minmax(0, 1fr)); }
+  .ho-phase { position: relative; display: grid; gap: var(--sp-2); align-content: start; margin: 0 var(--sp-2) var(--sp-3); padding: var(--sp-5); border-radius: var(--r-md); background: var(--color-ground); }
+  .ho-phase:not(:last-of-type)::after { content: ''; position: absolute; top: 50%; right: calc(-1 * var(--sp-2) - 7px); z-index: 1; border: 7px solid transparent; border-left: 10px solid var(--color-primary); border-right: 0; transform: translateY(-50%); }
+  .ho-n { font-size: var(--fs-caption); font-weight: 700; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+  .ho-phase b { font-size: clamp(22px, 2vw, 28px); font-weight: 900; line-height: 1.2; }
+  .ho-phase > span:last-child { font-size: var(--fs-small); color: var(--color-muted); }
+  .ho-label { display: flex; align-items: center; padding: var(--sp-4) var(--sp-3) var(--sp-4) 0; border-top: var(--rule-dash); font-size: var(--fs-small); font-weight: 700; }
+  .ho-cell { display: flex; align-items: center; padding: var(--sp-4) var(--sp-4); border-top: var(--rule-dash); font-size: var(--fs-small); color: var(--color-muted); }
+  .ho-last { color: var(--color-ink); font-weight: 700; }
+  .ho-notes { list-style: none; margin: 0; padding: var(--sp-4) 0 0; border-top: 1px solid var(--color-rule); display: grid; gap: var(--sp-2); font-size: var(--fs-small); color: var(--color-muted); }
+  .ho-notes li { position: relative; padding-left: 18px; }
+  .ho-notes li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); }
+  .biz { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .biz li { padding: 8px 14px calc(8px + var(--ui-nudge)); border-radius: 999px; box-shadow: inset 0 0 0 1px var(--color-line); font-size: var(--fs-small); font-weight: 700; line-height: 1.2; }
+
+  /* アプリの手数料: 累計の売上の帯を、手数料0%と15%の2つに分ける */
+  .fee { display: grid; gap: var(--sp-4); }
+  .fee-bar { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .fee-bar > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-3); padding: var(--sp-5); }
+  .fee-bar b { font-size: clamp(40px, 4.4vw, 60px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  .fee-bar span { font-size: var(--fs-small); font-weight: 700; }
+  .fee-free { border-radius: var(--r-md) 0 0 var(--r-md); box-shadow: inset 0 0 0 2px var(--color-primary); color: var(--color-primary); }
+  .fee-paid { border-radius: 0 var(--r-md) var(--r-md) 0; background: var(--color-ground); color: var(--color-muted); }
+  .fee-note { margin: 0; font-size: var(--fs-small); color: var(--color-muted); }
+}
+
+@media (max-width: 767px) {
+  .flow { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--sp-3); }
+  .flow-node, .flow-arrow { grid-column: 1; grid-row: auto; margin: 0; }
+  .flow-client { order: 1; }
+  .flow-fee { order: 2; }
+  .flow-tunasand { order: 3; }
+  .flow-reward { order: 4; }
+  .flow-partner { order: 5; }
+  .flow-work { display: none; }
+  .flow-arrow::before, .flow-arrow::after { display: none; }
+  .flow-arrow > span::before { content: '↓ '; }
+  .rv-legend, .ap { grid-template-columns: minmax(0, 1fr); }
+  .rv-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-3); }
+  .rv-t { grid-column: 1 / -1; }
+  .rv-bar { height: 40px; }
+  .ho-grid { grid-template-columns: minmax(0, 1fr); }
+  .ho-corner { display: none; }
+  .ho-label { padding: var(--sp-5) 0 var(--sp-2); }
+  .ho-phase { margin: 0 0 var(--sp-2); }
+  .ho-phase::after { display: none; }
+  .ho-cell { padding-inline: 0; }
+  .ho-cell::before { content: attr(data-phase); flex: none; width: 5em; font-weight: 700; color: var(--color-ink); }
+  .fee-bar { grid-template-columns: minmax(0, 1fr); }
+  .fee-free { border-radius: var(--r-md) var(--r-md) 0 0; }
+  .fee-paid { border-radius: 0 0 var(--r-md) var(--r-md); }
+}

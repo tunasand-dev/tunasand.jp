@@ -1,0 +1,16 @@
+---
+/* 文言の表示: 文節の境目でだけ折り返す（phrase.ts）、必ず改行する箇所は lines で行を分割 */
+import { phrasesHtml } from '../phrase.ts';
+
+type Props = {
+  /** 1つの文言 */
+  text?: string;
+  /** 行ごとの文言（行の間に <br>） */
+  lines?: readonly string[];
+};
+
+const { text, lines } = Astro.props;
+const html = (lines ?? (text === undefined ? [] : [text])).map(phrasesHtml).join('<br>');
+---
+
+<Fragment set:html={html} />

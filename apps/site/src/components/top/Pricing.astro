@@ -1,0 +1,14 @@
+---
+import { PRICING, PRICING_DETAIL_LINK } from '../../pricing.ts';
+import Arrow from '../Arrow.astro';
+import PricingPlans from '../PricingPlans.astro';
+import SectionHead from '../SectionHead.astro';
+---
+
+<section id="pricing" class="band">
+  <div class="wrap">
+    <SectionHead sub={PRICING.sub} title={PRICING.title} lead={PRICING.lead} />
+    <PricingPlans />
+    <div class="actions-center"><a class="link" href={PRICING_DETAIL_LINK.href}><span class="t">{PRICING_DETAIL_LINK.label}</span><Arrow /></a></div>
+  </div>
+</section>

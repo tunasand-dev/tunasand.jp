@@ -1,0 +1,33 @@
+---
+import { TOP_PRODUCT } from '../../top.ts';
+import SectionHead from '../SectionHead.astro';
+
+const P = TOP_PRODUCT;
+---
+
+<section id="product" class="band">
+  <div class="wrap">
+    <SectionHead sub={P.sub} title={P.title} lead={P.lead} />
+    <div role="tablist" aria-label={P.title} class="tabs-line">
+      {
+        P.tabs.map((t, i) => (
+          <button type="button" role="tab" class="tab" id={`tab-${t.id}`} aria-controls={`pn-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            {t.label}
+          </button>
+        ))
+      }
+    </div>
+    {
+      P.tabs.map((t, i) => (
+        <div role="tabpanel" id={`pn-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0} class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {t.cards.map((c) => (
+            <div class="card">
+              <h3 class="h-card">{c.title}</h3>
+              <p class="desc">{c.body}</p>
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>

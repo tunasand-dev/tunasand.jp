@@ -1,0 +1,63 @@
+{
+  "$id": "https://tunasand.jp/schemas/events/activity.occurred.json",
+  "title": "activity.occurred",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "environment": {
+      "type": "string"
+    },
+    "activity": {
+      "type": "string"
+    },
+    "times": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "collection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "slug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "slug"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "end_user_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "environment",
+    "activity",
+    "times",
+    "collection",
+    "record",
+    "end_user_id"
+  ]
+}

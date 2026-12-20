@@ -1,0 +1,36 @@
+---
+import { TOP_AI } from '../../top.ts';
+import Icon from '../Icon.astro';
+import SectionHead from '../SectionHead.astro';
+---
+
+<section id="ai" class="band band-first sec-strong">
+  <div class="wrap">
+    <SectionHead sub={TOP_AI.sub} title={TOP_AI.title} lead={TOP_AI.lead} />
+    <div class="panel ai-run" data-reveal>
+      <div class="ai-run-head">
+        <p class="ai-tag">{TOP_AI.tag}</p>
+        <p class="ai-run-h">{TOP_AI.head}</p>
+      </div>
+      <ul class="scenes">
+        {
+          TOP_AI.scenes.map((s) => (
+            <li class="scene">
+              <span class="ind">{s.industry}</span>
+              <b>{s.title}</b>
+              <p>{s.body}</p>
+              <div class="gd">
+                <span class="gd-h">
+                  <Icon name="shield" sizePx={18} stroke={1.8} />
+                  <span class="sr-only">{TOP_AI.guardLabel}</span>
+                  {s.guard.title}
+                </span>
+                <p>{s.guard.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

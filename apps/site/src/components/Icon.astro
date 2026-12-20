@@ -1,0 +1,9 @@
+---
+import { TOP_ICONS, type TopIcon } from './icons.ts';
+
+type Props = { name: TopIcon; sizePx?: number; stroke?: number };
+
+const { name, sizePx = 22, stroke = 1.6 } = Astro.props;
+---
+
+<svg width={sizePx} height={sizePx} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={TOP_ICONS[name]} />

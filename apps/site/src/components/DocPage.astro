@@ -1,0 +1,37 @@
+---
+import { PRODUCT } from '../config.ts';
+import { SITE_LABELS } from '../site.ts';
+import { breadcrumbNode } from '../structured-data.ts';
+import SiteLayout from './SiteLayout.astro';
+
+type Props = {
+  title: string;
+  description: string;
+  /** 制定と最終改定の日付（YYYY-MM-DD） */
+  dates?: Readonly<{ enacted: string; revised?: string }>;
+};
+
+const { title, description, dates } = Astro.props;
+const dateText = (iso: string) => {
+  const [y, m, d] = iso.split('-');
+  return `${y}年${Number(m)}月${Number(d)}日`;
+};
+---
+
+<SiteLayout title={`${title} | ${PRODUCT.name}`} description={description} jsonLd={[breadcrumbNode(title)]}>
+  <section class="band band-first sec-weak">
+    <div class="wrap">
+      <div class="sec-head"><h1 class="h-section">{title}</h1></div>
+      <article class="panel">
+        <div class="doc">
+          <slot />
+          <footer class="doc-end">
+            {dates?.revised && <p>{dateText(dates.revised)} {SITE_LABELS.revised}</p>}
+            {dates && <p>{dateText(dates.enacted)} {SITE_LABELS.enacted}</p>}
+            <p>{SITE_LABELS.end}</p>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </section>
+</SiteLayout>

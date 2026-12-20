@@ -1,0 +1,68 @@
+{
+  "events": [
+    {
+      "type": "activity.occurred",
+      "dataschema": "https://tunasand.jp/schemas/events/activity.occurred.json"
+    },
+    {
+      "type": "activity.rescheduled",
+      "dataschema": "https://tunasand.jp/schemas/events/activity.rescheduled.json"
+    },
+    {
+      "type": "activity.retracted",
+      "dataschema": "https://tunasand.jp/schemas/events/activity.retracted.json"
+    },
+    {
+      "type": "end_user.deleted",
+      "dataschema": "https://tunasand.jp/schemas/events/end_user.deleted.json"
+    },
+    {
+      "type": "end_user.merged",
+      "dataschema": "https://tunasand.jp/schemas/events/end_user.merged.json"
+    },
+    {
+      "type": "end_user.status_changed",
+      "dataschema": "https://tunasand.jp/schemas/events/end_user.status_changed.json"
+    },
+    {
+      "type": "form.submitted",
+      "dataschema": "https://tunasand.jp/schemas/events/form.submitted.json"
+    },
+    {
+      "type": "import.completed",
+      "dataschema": "https://tunasand.jp/schemas/events/import.completed.json"
+    },
+    {
+      "type": "installation.deleted",
+      "dataschema": "https://tunasand.jp/schemas/events/installation.deleted.json"
+    },
+    {
+      "type": "label.attached",
+      "dataschema": "https://tunasand.jp/schemas/events/label.attached.json"
+    },
+    {
+      "type": "label.detached",
+      "dataschema": "https://tunasand.jp/schemas/events/label.detached.json"
+    },
+    {
+      "type": "record.created",
+      "dataschema": "https://tunasand.jp/schemas/events/record.created.json"
+    },
+    {
+      "type": "record.deleted",
+      "dataschema": "https://tunasand.jp/schemas/events/record.deleted.json"
+    },
+    {
+      "type": "record.published",
+      "dataschema": "https://tunasand.jp/schemas/events/record.published.json"
+    },
+    {
+      "type": "record.unpublished",
+      "dataschema": "https://tunasand.jp/schemas/events/record.unpublished.json"
+    },
+    {
+      "type": "record.updated",
+      "dataschema": "https://tunasand.jp/schemas/events/record.updated.json"
+    }
+  ]
+}

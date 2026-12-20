@@ -1,0 +1,12 @@
+---
+type Props = { sub?: string; title: string | readonly string[]; lead?: string };
+
+const { sub, title, lead } = Astro.props;
+const lines = typeof title === 'string' ? [title] : title;
+---
+
+<div class="sec-head" data-reveal>
+  {sub && <p class="sub">{sub}</p>}
+  <h2 class="h-section">{lines.map((line, i) => (i === 0 ? line : [<br class="hidden md:inline" />, line]))}</h2>
+  {lead && <p class="lead">{lead}</p>}
+</div>

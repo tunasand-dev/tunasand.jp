@@ -1,0 +1,40 @@
+---
+import { TOP_MARKET } from '../../top.ts';
+import Icon from '../Icon.astro';
+import SectionHead from '../SectionHead.astro';
+
+const M = TOP_MARKET;
+---
+
+<section id="market" class="band">
+  <div class="wrap">
+    <SectionHead sub={M.sub} title={M.title} lead={M.lead} />
+    <div class="panel" data-reveal>
+      <div class="mk-cols">
+        {
+          M.columns.map((col) => (
+            <div class="mk-col">
+              <p class="mk-h">
+                <b>{col.title}</b>
+                <span>{col.body}</span>
+              </p>
+              {col.apps.map((a) => (
+                <div class="app">
+                  <span class="ic">
+                    <Icon name={a.icon} />
+                  </span>
+                  <span>
+                    <span class="nm">{a.title}</span>
+                    <span class="ds">{a.body}</span>
+                    <span class:list={['badge', a.badge !== M.featuredBadge && 'badge-plain']}>{a.badge}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+      <div class="mk-base"><b>{M.base.title}</b><span>{M.base.body}</span></div>
+    </div>
+  </div>
+</section>

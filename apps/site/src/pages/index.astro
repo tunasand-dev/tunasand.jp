@@ -1,0 +1,32 @@
+---
+import SiteLayout from '../components/SiteLayout.astro';
+import '../styles/top.css';
+import Ai from '../components/top/Ai.astro';
+import Guard from '../components/top/Guard.astro';
+import Hero from '../components/top/Hero.astro';
+import Issues from '../components/top/Issues.astro';
+import Join from '../components/Join.astro';
+import Market from '../components/top/Market.astro';
+import News from '../components/top/News.astro';
+import Partners from '../components/top/Partners.astro';
+import Pricing from '../components/top/Pricing.astro';
+import Product from '../components/top/Product.astro';
+import Unify from '../components/top/Unify.astro';
+import { productNode, websiteNode } from '../structured-data.ts';
+import { PRICING_OFFERS } from '../pricing.ts';
+import { TOP_META } from '../top.ts';
+---
+
+<SiteLayout title={TOP_META.title} description={TOP_META.description} jsonLd={[websiteNode(TOP_META.description), productNode(TOP_META.description, PRICING_OFFERS)]}>
+  <Hero />
+  <Ai />
+  <Issues />
+  <Unify />
+  <Product />
+  <Guard />
+  <Market />
+  <Partners />
+  <Pricing />
+  <News />
+  <Join />
+</SiteLayout>

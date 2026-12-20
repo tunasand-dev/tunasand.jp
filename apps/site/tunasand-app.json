@@ -1,0 +1,11 @@
+{
+  "manifest_version": 1,
+  "kind": "site",
+  "runtime": "hosted",
+  "capabilities": {},
+  "hosting": true,
+  "ja": {
+    "label": "Tunasand 公式サイト",
+    "description": "Tunasand の公式サイト（tunasand.jp）"
+  }
+}
