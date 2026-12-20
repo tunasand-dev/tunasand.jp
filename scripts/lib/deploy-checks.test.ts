@@ -9,6 +9,6 @@ describe('postDeployChecks', () => {
   });
 
   it('転送の確認は location を指定する（転送をたどらない）こと', () => {
-    for (const check of postDeployChecks().filter((c) => c.status === 301)) expect(check.location).toBeDefined();
+    for (const check of postDeployChecks().filter((c) => c.status !== undefined)) expect(check.location).toBeDefined();
   });
 });
