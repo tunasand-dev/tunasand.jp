@@ -1,5 +1,9 @@
 /* パートナーのページ（/partners）の表示 */
 
+/** 制作会社向けのご案内と資料（agency.ts） */
+export const AGENCY_PATH = '/partners/agency';
+export const AGENCY_SLIDES_PATH = `${AGENCY_PATH}/slides`;
+
 export const PARTNERS_PAGE = {
   meta: {
     title: 'パートナープログラム',
@@ -20,6 +24,7 @@ export const PARTNERS_PAGE = {
     sub: '導入パートナー',
     title: '導入先の業務環境を構築して運用する',
     lead: '契約と請求は導入先とTunasandの間で行い、データは導入先が所有します。導入パートナーは、構築と支援の対価を導入先に請求し、Tunasandから紹介報酬を受け取ります。',
+    agency: { label: '制作会社向けのご案内を見る', href: AGENCY_PATH },
     flow: {
       figureTitle: '導入先はTunasandに利用料を払い、Tunasandは導入パートナーに紹介報酬を払う。導入パートナーは構築と支援の対価を導入先に請求する',
       client: { title: '導入先', body: '契約者でデータの所有者' },

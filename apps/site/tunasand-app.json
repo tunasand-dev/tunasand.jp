@@ -2,7 +2,9 @@
   "manifest_version": 1,
   "kind": "site",
   "runtime": "hosted",
-  "capabilities": {},
+  "capabilities": {
+    "document_request": ["submit"]
+  },
   "hosting": true,
   "ja": {
     "label": "Tunasand 公式サイト",

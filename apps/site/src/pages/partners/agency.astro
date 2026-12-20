@@ -1,0 +1,321 @@
+---
+import { TURNSTILE_TEST_KEYS } from '@ryusenkei/web/turnstile';
+import { TURNSTILE_SITE_KEY } from 'astro:env/client';
+import { AGENCY_CASE_TYPES, AGENCY_PAGE, AGENCY_REQUEST_FIELDS } from '../../agency.ts';
+import RolesFigure from '../../components/agency/RolesFigure.astro';
+import StackFigure from '../../components/agency/StackFigure.astro';
+import Arrow from '../../components/Arrow.astro';
+import Join from '../../components/Join.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import SiteLayout from '../../components/SiteLayout.astro';
+import { CONTACT, PRODUCT } from '../../config.ts';
+import { breadcrumbNode } from '../../structured-data.ts';
+import '../../styles/agency.css';
+
+const P = AGENCY_PAGE;
+const J = P.join;
+const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(J.mailSubject)}`;
+const R = P.request;
+const F = AGENCY_REQUEST_FIELDS;
+/* ボット対策: 開発はテストの鍵（常に通る）、本番はコーポレートのフォームの定義の bot_challenge.site_key と同じ値（.env） */
+const siteKey = import.meta.env.DEV ? TURNSTILE_TEST_KEYS.sitekey.pass : TURNSTILE_SITE_KEY;
+---
+
+<SiteLayout title={`${P.meta.title} | ${PRODUCT.name}`} description={P.meta.description} jsonLd={[breadcrumbNode(P.meta.title)]}>
+  <section class="band band-first">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="sub">{P.cover.sub}</p>
+        <h1 class="h-display text-[clamp(34px,4.6vw,64px)]">{P.cover.title[0]}<br class="hidden md:inline" />{P.cover.title[1]}</h1>
+        <p class="lead mt-6!">{P.cover.lead}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal>
+        <a class="btn btn-primary" href={mailto}>{J.cta}<Arrow /></a>
+        <a class="btn btn-secondary" href="#request">{R.submit}<Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="issues" class="band scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.issues.sub} title={P.issues.title} lead={P.issues.lead} />
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        {
+          P.issues.items.map((x) => (
+            <div class="card">
+              <h3 class="h-card">{x.title}</h3>
+              <p class="desc">{x.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="band sec-strong scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.features.sub} title={P.features.title} lead={P.features.lead} />
+      <div class="ag-feat" data-reveal>
+        {
+          P.features.items.map((x) => (
+            <div class="card">
+              <h3 class="h-card">{x.title}</h3>
+              <p class="desc">{x.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <ul class="ag-dots" data-reveal>
+        <li>{P.features.more}</li>
+        <li>{P.features.ai}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="stack" class="band scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.stack.sub} title={P.stack.title} lead={P.stack.lead} />
+      <div class="panel ag-fig" data-reveal><StackFigure /></div>
+      <p class="ag-note" data-reveal>{P.stack.note}</p>
+    </div>
+  </section>
+
+  <section id="cases" class="band scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.cases.sub} title={P.cases.title} lead={P.cases.lead} />
+      <div class="panel" data-reveal>
+        <div class="overflow-x-auto">
+          <table class="tbl min-w-[640px]">
+            <thead>
+              <tr>{P.cases.head.map((h) => <th scope="col">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {
+                P.cases.rows.map(([name, uses, clients]) => (
+                  <tr>
+                    <th scope="row">{name}</th>
+                    <td class="us">{uses}</td>
+                    <td class="them">{clients}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="ag-note" data-reveal>
+        <span>{P.cases.note}</span>
+        <a class="link" href={P.cases.link.href}><span class="t">{P.cases.link.label}</span><Arrow /></a>
+      </p>
+    </div>
+  </section>
+
+  <section id="apps" class="band sec-strong scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.apps.sub} title={P.apps.title} lead={P.apps.lead} />
+      <div class="ag-fig" data-reveal>
+        <div class="ag-apps">
+          {
+            P.apps.groups.map((g) => (
+              <div class:list={['ag-group', 'backOffice' in g && 'ag-bo']}>
+                <p class="ag-group-t">
+                  <b>{g.title}</b>
+                  {'backOffice' in g && <span class="badge badge-line">{P.apps.backOffice}</span>}
+                </p>
+                <ul>{g.apps.map((a) => <li>{a}</li>)}</ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <p class="ag-note" data-reveal>{P.apps.note}</p>
+    </div>
+  </section>
+
+  <section id="security" class="band scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.security.sub} title={P.security.title} lead={P.security.lead} />
+      <div class="grid gap-3 md:grid-cols-3" data-reveal>
+        {
+          P.security.items.map((x) => (
+            <div class="card">
+              <h3 class="h-card">{x.title}</h3>
+              <p class="desc">{x.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="more" data-reveal><a class="link" href={P.security.link.href}><span class="t">{P.security.link.label}</span><Arrow /></a></p>
+    </div>
+  </section>
+
+  <section id="roles" class="band sec-strong scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.roles.sub} title={P.roles.title} lead={P.roles.lead} />
+      <div class="panel ag-fig" data-reveal><RolesFigure /></div>
+      <ul class="ag-dots" data-reveal>{P.roles.notes.map((n) => <li>{n}</li>)}</ul>
+    </div>
+  </section>
+
+  <section id="revenue" class="band scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.revenue.sub} title={P.revenue.title} lead={P.revenue.lead} />
+      <div class="panel" data-reveal>
+        <h3 class="h-sub">{P.revenue.caption}</h3>
+        <div class="overflow-x-auto">
+          <table class="tbl ag-money">
+            <thead>
+              <tr>{P.revenue.head.map((h) => <th scope="col">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {
+                P.revenue.rows.map(([label, ...values], i) => (
+                  <tr class:list={[i === P.revenue.rows.length - 1 && 'ag-reward']}>
+                    <th scope="row">{label}</th>
+                    {values.map((v) => <td>{v}</td>)}
+                  </tr>
+                ))
+              }
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">{P.revenue.total[0]}</th>
+                {P.revenue.total.slice(1).map((v) => <td>{v}</td>)}
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="ag-scale">{P.revenue.scale}</p>
+      </div>
+      <p class="ag-note" data-reveal>
+        <span>{P.revenue.note}</span>
+        <a class="link" href={P.revenue.link.href}><span class="t">{P.revenue.link.label}</span><Arrow /></a>
+      </p>
+    </div>
+  </section>
+
+  <section id="steps" class="band scroll-mt-24">
+    <div class="wrap">
+      <SectionHead sub={P.steps.sub} title={P.steps.title} />
+      <div class="ag-fig" data-reveal>
+        <ol class="ag-steps">
+          {
+            P.steps.items.map((s, i) => (
+              <li>
+                <span class="ag-n">{String(i + 1).padStart(2, '0')}</span>
+                <b>{s.title}</b>
+                <span>{s.body}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p class="ag-note" data-reveal>{P.steps.note}</p>
+    </div>
+  </section>
+
+
+  <section id="request" class="band sec-strong scroll-mt-24">
+    <div class="wrap grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:grid-rows-[auto_1fr]">
+      <SectionHead sub={R.sub} title={R.title} lead={R.lead} />
+      <form id="request-form" class="panel ag-form lg:col-start-2 lg:row-span-2 lg:row-start-1" method="post" action="/api/document-request" novalidate data-reveal>
+        <label class="ag-field">
+          <span class="ag-label">{R.labels.company}</span>
+          <input name="company" type="text" autocomplete="organization" maxlength={F.company.maxLength} required aria-describedby="err-company" />
+          <span class="ag-err" id="err-company"></span>
+        </label>
+        <label class="ag-field">
+          <span class="ag-label">{R.labels.email}</span>
+          <input name="email" type="email" autocomplete="email" inputmode="email" maxlength={F.email.maxLength} required aria-describedby="err-email" />
+          <span class="ag-err" id="err-email"></span>
+        </label>
+        <fieldset class="ag-field" aria-describedby="err-case_type">
+          <legend class="ag-label">{R.labels.case_type}</legend>
+          <div class="ag-choices">
+            {
+              AGENCY_CASE_TYPES.map((c) => (
+                <label class="ag-choice">
+                  <input type="radio" name="case_type" value={c.value} required />
+                  <span>{c.label}</span>
+                </label>
+              ))
+            }
+          </div>
+          <span class="ag-err" id="err-case_type"></span>
+        </fieldset>
+        {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light" data-size="flexible" />}
+        <button class="btn btn-primary w-full" type="submit"><span data-label>{R.submit}</span><Arrow /></button>
+        <p class="ag-status" role="status" aria-live="polite"></p>
+        <noscript><p class="ag-status">{R.noscript}</p></noscript>
+      </form>
+      <p class="panel ag-sent lg:col-start-2 lg:row-span-2 lg:row-start-1" id="request-sent" tabindex="-1" hidden>{R.sent}</p>
+      <a class="card self-start lg:col-start-1" href={J.roadmap.href} data-reveal>
+        <h3 class="h-card tl"><span class="tx">{J.roadmap.title}</span><span class="badge badge-line">{J.roadmap.badge}</span></h3>
+        <p class="desc">{J.roadmap.body}</p>
+      </a>
+    </div>
+  </section>
+
+  <Join title={J.title} body={J.lead} cta={J.cta} mailSubject={J.mailSubject} />
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script>
+    /* 資料請求: 宣言（AGENCY_REQUEST_FORM）で先に検査し、サーバーのルートへ送る。項目のエラーと全体の結果を表示する */
+    import { parseForm, problemMessage } from '@ryusenkei/web/form';
+    import { AGENCY_PAGE, AGENCY_REQUEST_FORM } from '../../agency.ts';
+
+    type Problem = Parameters<typeof problemMessage>[0];
+    const T = AGENCY_PAGE.request;
+    /** 応答の error のコード（@tunasand/sdk/forms と Tunasand の受付）から全体の結果の文言へ */
+    const RESULTS: Record<string, string> = {
+      invalid: T.results.invalid,
+      rate_limited: T.results.rateLimited,
+      bot_check_failed: T.results.challenge,
+      bot_challenge_failed: T.results.challenge,
+    };
+    const form = document.getElementById('request-form');
+    const sent = document.getElementById('request-sent');
+    if (form instanceof HTMLFormElement) {
+      const status = form.querySelector<HTMLElement>('.ag-status');
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const label = form.querySelector<HTMLElement>('[data-label]');
+      const showProblems = (problems: readonly Problem[]) => {
+        for (const p of problems) {
+          const err = form.querySelector(`#err-${p.path}`);
+          if (err) err.textContent = problemMessage(p, { messages: p.path === 'case_type' ? { required: T.choose } : {} });
+          for (const input of form.querySelectorAll(`[name="${p.path}"]`)) input.setAttribute('aria-invalid', 'true');
+        }
+        form.querySelector<HTMLElement>('[aria-invalid]')?.focus();
+      };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        for (const el of form.querySelectorAll('.ag-err')) el.textContent = '';
+        for (const el of form.querySelectorAll('[aria-invalid]')) el.removeAttribute('aria-invalid');
+        if (status) status.textContent = '';
+        const checked = parseForm(AGENCY_REQUEST_FORM, new FormData(form));
+        if (!checked.ok) return showProblems(checked.problems);
+        if (button) button.disabled = true;
+        if (label) label.textContent = T.sending;
+        try {
+          const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+          const result = (await response.json()) as { ok: boolean; error?: string; problems?: Problem[] };
+          if (result.ok) {
+            form.hidden = true;
+            if (sent) {
+              sent.hidden = false;
+              sent.focus();
+            }
+            return;
+          }
+          if (result.problems?.length) showProblems(result.problems);
+          if (status) status.textContent = (result.error && RESULTS[result.error]) || T.results.unavailable;
+          if (result.error === 'bot_check_failed' || result.error === 'bot_challenge_failed') (window as { turnstile?: { reset: () => void } }).turnstile?.reset();
+        } catch {
+          if (status) status.textContent = T.results.unavailable;
+        } finally {
+          if (button) button.disabled = false;
+          if (label) label.textContent = T.submit;
+        }
+      });
+    }
+  </script>
+</SiteLayout>

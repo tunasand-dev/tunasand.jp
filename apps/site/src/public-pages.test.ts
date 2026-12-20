@@ -2,15 +2,16 @@ import { readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { privacyPolicy } from '@ryusenkei/web/legal';
 import { describe, expect, it } from 'vitest';
+import { AGENCY_PAGE } from './agency.ts';
 import { INTEGRATION_LEADS, INTEGRATIONS, integrationPage, integrationPath } from './integrations.ts';
 import { PARTNERS_PAGE } from './partners.ts';
 import { PRICING, PRICING_PAGE } from './pricing.ts';
 import { PRIVACY_DECLARATION } from './privacy.ts';
 import { SECURITY_FIGURES, SECURITY_PAGE } from './security.ts';
-import { NOT_FOUND, SITE_CTA, SITE_FOOTER, SITE_NAV, SITE_PAGES } from './site.ts';
+import { NOT_FOUND, SITE_CTA, SITE_FOOTER, SITE_NAV, SITE_PAGES, SITE_UNLISTED_PAGES } from './site.ts';
 import { TOP_AI, TOP_GUARD, TOP_HERO, TOP_ISSUES, TOP_JOIN, TOP_MARKET, TOP_META, TOP_PARTNERS, TOP_PRODUCT, TOP_UNIFY } from './top.ts';
 
-/* 公式サイトの公開の範囲: トップと、トップのナビとフッターから届くページだけを置き、文言に内部の設計の語とコードの書き方を出さない */
+/* 公式サイトの公開の範囲: トップと、トップのナビとフッターから届くページと、載せないページ（SITE_UNLISTED_PAGES）だけを置き、文言に内部の設計の語とコードの書き方を出さない */
 
 const PAGES = join(import.meta.dirname, 'pages');
 
@@ -20,7 +21,7 @@ const texts = (value: unknown): string[] =>
 
 const COPY = {
   TOP_META, TOP_HERO, TOP_AI, TOP_ISSUES, TOP_UNIFY, TOP_GUARD, TOP_PRODUCT, TOP_MARKET, TOP_PARTNERS, TOP_JOIN,
-  SECURITY_PAGE, SECURITY_FIGURES, PARTNERS_PAGE, PRICING, PRICING_PAGE, PRIVACY: privacyPolicy(PRIVACY_DECLARATION), SITE_NAV, SITE_CTA, SITE_FOOTER, NOT_FOUND,
+  SECURITY_PAGE, SECURITY_FIGURES, PARTNERS_PAGE, AGENCY_PAGE, PRICING, PRICING_PAGE, PRIVACY: privacyPolicy(PRIVACY_DECLARATION), SITE_NAV, SITE_CTA, SITE_FOOTER, NOT_FOUND,
   INTEGRATIONS: INTEGRATIONS.map(integrationPage),
 };
 
@@ -39,11 +40,16 @@ const routesOf = (path: string): string[] => {
 };
 
 describe('公式サイトの公開の範囲', () => {
-  it('ページはトップのナビかフッターから届くものだけであること', () => {
+  it('ページはトップのナビかフッターから届くものと、載せないページだけであること', () => {
     const linked = new Set(['/', ...[...SITE_NAV, ...SITE_FOOTER.groups.flatMap((g) => g.links)].flatMap((l) => (l.href?.startsWith('/') ? [l.href.split('#')[0] || '/'] : []))]);
     const routes = pageFiles(PAGES).filter((p) => !p.endsWith('404.astro')).flatMap(routesOf);
-    for (const route of routes) expect(linked, route).toContain(route);
-    expect([...SITE_PAGES].sort()).toEqual(routes.sort());
+    const listed = routes.filter((r) => !SITE_UNLISTED_PAGES.includes(r));
+    for (const route of listed) expect(linked, route).toContain(route);
+    for (const route of SITE_UNLISTED_PAGES) {
+      expect(routes, route).toContain(route);
+      expect(linked, route).not.toContain(route);
+    }
+    expect([...SITE_PAGES].sort()).toEqual(listed.sort());
   });
 
   it('文言に内部の設計の語とコードの書き方を出さないこと', () => {

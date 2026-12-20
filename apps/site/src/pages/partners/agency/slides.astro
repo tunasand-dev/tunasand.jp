@@ -1,0 +1,221 @@
+---
+/* 制作会社向けの資料: 16:9のスライドを縦に並べ、印刷（PDFに保存）で1枚ずつのページにする。中身はご案内のページと同じ agency.ts */
+import '../../../styles/site.css';
+import '../../../styles/agency.css';
+import '../../../styles/slides.css';
+import { metaTags } from '@ryusenkei/web/seo';
+import mark from '../../../assets/brand/mark.svg?raw';
+import { AGENCY_PAGE } from '../../../agency.ts';
+import RolesFigure from '../../../components/agency/RolesFigure.astro';
+import StackFigure from '../../../components/agency/StackFigure.astro';
+import Text from '../../../components/Text.astro';
+import { PRODUCT, SITE_URL } from '../../../config.ts';
+
+const P = AGENCY_PAGE;
+const J = P.join;
+/** 資料はサイトの外で読まれるため、リンクは絶対の URL にし、URL を文字でも見せる */
+const abs = (href: string) => (href.startsWith('/') ? new URL(href, SITE_URL).href : href);
+const shown = (href: string) => abs(href).replace(/^https?:\/\//, '').replace(/^mailto:/, '').replace(/\/$/, '');
+const num = (n: number) => String(n).padStart(2, '0');
+const tags = metaTags({
+  title: `${P.meta.slidesTitle} | ${PRODUCT.name}`,
+  description: P.meta.description,
+  noindex: true,
+  siteName: PRODUCT.name,
+  image: { url: new URL('/og.png', SITE_URL).href, width: 1200, height: 630 },
+});
+const SLIDES = ['issues', 'features', 'stack', 'cases', 'apps', 'security', 'roles', 'revenue', 'steps'] as const;
+/** 表紙と最後の1枚を含む枚数 */
+const TOTAL = SLIDES.length + 2;
+const head = (i: number) => {
+  const s = P[SLIDES[i]!];
+  return { n: num(i + 2), sub: s.sub, title: typeof s.title === 'string' ? [s.title] : s.title };
+};
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {tags.map((t) => (t.tag === 'title' ? <title>{t.text}</title> : t.tag === 'meta' ? <meta {...t.attrs} /> : <link {...t.attrs} />))}
+    <link rel="preload" href="/fonts/noto-sans-jp.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="deck-body">
+    <main class="deck">
+      <section class="sl sl-cover">
+        <div class="sl-in">
+          <p class="cv-brand"><span class="cv-mark" aria-hidden="true" set:html={mark} />{PRODUCT.name}</p>
+          <h1 class="cv-title">{P.cover.title[0]}<br />{P.cover.title[1]}</h1>
+          <p class="cv-lead">{P.cover.lead}</p>
+          <p class="cv-meta"><span>{P.cover.sub}</span><span>{P.cover.edition}</span><span>{P.cover.operator}</span></p>
+        </div>
+      </section>
+
+      {
+        SLIDES.map((key, i) => {
+          const h = head(i);
+          return (
+            <section class:list={['sl', `sl-${key}`]}>
+              <div class="sl-in">
+                <header class="sl-head">
+                  <p class="sl-sub"><span class="sl-n">{h.n}</span>{h.sub}</p>
+                  <h2 class="sl-title">{h.title.map((t, k) => (k === 0 ? t : [<br />, t]))}</h2>
+                </header>
+                <div class="sl-body">
+                  {key === 'issues' && (
+                    <>
+                      <p class="sl-lead"><Text text={P.issues.lead} /></p>
+                      <div class="sl-cards sl-cards-4">
+                        {P.issues.items.map((x, k) => (
+                          <div class="sl-card"><span class="sl-card-n">{num(k + 1)}</span><b><Text text={x.title} /></b><span><Text text={x.body} /></span></div>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  {key === 'features' && (
+                    <>
+                      <p class="sl-lead"><Text text={P.features.lead} /></p>
+                      <dl class="sl-feat">
+                        {P.features.items.map((x) => (
+                          <div><dt>{x.title}</dt><dd>{x.body}</dd></div>
+                        ))}
+                      </dl>
+                      <ul class="sl-foot">
+                        <li>{P.features.more}</li>
+                        <li>{P.features.ai}</li>
+                      </ul>
+                    </>
+                  )}
+                  {key === 'stack' && (
+                    <>
+                      <p class="sl-lead"><Text text={P.stack.lead} /></p>
+                      <div class="ag-fig sl-fig"><StackFigure /></div>
+                      <p class="sl-foot-line">{P.stack.note}</p>
+                    </>
+                  )}
+                  {key === 'cases' && (
+                    <>
+                      <p class="sl-lead">{P.cases.lead}</p>
+                      <table class="tbl sl-tbl">
+                        <thead><tr>{P.cases.head.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+                        <tbody>
+                          {P.cases.rows.map(([name, uses, clients]) => (
+                            <tr><th scope="row">{name}</th><td class="us">{uses}</td><td class="them">{clients}</td></tr>
+                          ))}
+                        </tbody>
+                      </table>
+                      <p class="sl-foot-line">{P.cases.note}<span class="sl-ref">{P.slides.refs.pricing}</span><a href={abs(P.cases.link.href)}>{shown(P.cases.link.href)}</a></p>
+                    </>
+                  )}
+                  {key === 'roles' && (
+                    <>
+                      <p class="sl-lead"><Text text={P.roles.lead} /></p>
+                      <div class="ag-fig sl-fig"><RolesFigure /></div>
+                      <ul class="sl-foot sl-foot-2">{P.roles.notes.map((n) => <li><Text text={n} /></li>)}</ul>
+                    </>
+                  )}
+                  {key === 'revenue' && (
+                    <div class="sl-split">
+                      <div class="sl-split-side">
+                        <p class="sl-lead"><Text text={P.revenue.lead} /></p>
+                        <p class="sl-scale"><Text text={P.revenue.scale} /></p>
+                        <p class="sl-foot-line"><Text text={P.revenue.note} /><span class="sl-ref">{P.slides.refs.source}</span><a href={abs(P.revenue.link.href)}>{shown('/partners')}</a></p>
+                      </div>
+                      <div class="sl-panel">
+                        <p class="sl-cap">{P.revenue.caption}</p>
+                        <table class="tbl ag-money sl-money">
+                          <thead><tr>{P.revenue.head.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+                          <tbody>
+                            {P.revenue.rows.map(([label, ...values], k) => (
+                              <tr class:list={[k === P.revenue.rows.length - 1 && 'ag-reward']}><th scope="row">{label}</th>{values.map((v) => <td>{v}</td>)}</tr>
+                            ))}
+                          </tbody>
+                          <tfoot><tr><th scope="row">{P.revenue.total[0]}</th>{P.revenue.total.slice(1).map((v) => <td>{v}</td>)}</tr></tfoot>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+                  {key === 'steps' && (
+                    <>
+                      <div class="ag-fig sl-fig">
+                        <ol class="ag-steps sl-steps">
+                          {P.steps.items.map((s, k) => (
+                            <li><span class="ag-n">{num(k + 1)}</span><b><Text text={s.title} /></b><span><Text text={s.body} /></span></li>
+                          ))}
+                        </ol>
+                      </div>
+                      <p class="sl-foot-line">{P.steps.note}</p>
+                    </>
+                  )}
+                  {key === 'apps' && (
+                    <>
+                      <p class="sl-lead"><Text text={P.apps.lead} /></p>
+                      <div class="ag-apps sl-apps">
+                        {P.apps.groups.map((g) => (
+                          <div class:list={['ag-group', 'backOffice' in g && 'ag-bo']}>
+                            <p class="ag-group-t"><b>{g.title}</b>{'backOffice' in g && <span class="badge badge-line">{P.apps.backOffice}</span>}</p>
+                            <ul>{g.apps.map((a) => <li>{a}</li>)}</ul>
+                          </div>
+                        ))}
+                      </div>
+                      <p class="sl-foot-line">{P.apps.note}</p>
+                    </>
+                  )}
+                  {key === 'security' && (
+                    <>
+                      <p class="sl-lead"><Text text={P.security.lead} /></p>
+                      <div class="sl-cards sl-cards-3">
+                        {P.security.items.map((x, k) => (
+                          <div class="sl-card"><span class="sl-card-n">{num(k + 1)}</span><b><Text text={x.title} /></b><span><Text text={x.body} /></span></div>
+                        ))}
+                      </div>
+                      <p class="sl-foot-line"><span class="sl-ref">{P.slides.refs.security}</span><a href={abs(P.security.link.href)}>{shown(P.security.link.href)}</a></p>
+                    </>
+                  )}
+                </div>
+                <footer class="sl-page"><span class="sl-logo" aria-hidden="true" set:html={mark} />{PRODUCT.name}<span class="sl-count">{h.n} / {TOTAL}</span></footer>
+              </div>
+            </section>
+          );
+        })
+      }
+
+      <section class="sl sl-join">
+        <div class="sl-in">
+          <header class="sl-head">
+            <p class="sl-sub"><span class="sl-n">{num(TOTAL)}</span>{J.sub}</p>
+            <h2 class="sl-title">{J.title[0]}<br />{J.title[1]}</h2>
+          </header>
+          <div class="sl-body jn">
+            <div>
+              <p class="sl-lead"><Text text={J.lead} /></p>
+              <dl class="jn-contacts">
+                {J.contacts.map((c) => (
+                  <div><dt>{c.label}</dt><dd><a href={abs(c.href)}>{shown(c.href)}</a></dd></div>
+                ))}
+              </dl>
+            </div>
+            <div class="jn-road">
+              <p class="jn-road-t"><b>{J.roadmap.title}</b><span class="badge">{J.roadmap.badge}</span></p>
+              <p><Text text={J.roadmap.body} /></p>
+            </div>
+          </div>
+          <footer class="sl-page"><span class="sl-logo" aria-hidden="true" set:html={mark} />{PRODUCT.name}<span class="sl-count">{num(TOTAL)} / {TOTAL}</span></footer>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      /* 画面の幅に合わせてスライドを縮める（印刷では縮めない。slides.css の --k） */
+      const fit = () => {
+        const deck = document.querySelector<HTMLElement>('.deck');
+        if (deck) deck.style.setProperty('--k', String(Math.min(1, (deck.clientWidth) / 1280)));
+      };
+      fit();
+      new ResizeObserver(fit).observe(document.documentElement);
+    </script>
+  </body>
+</html>

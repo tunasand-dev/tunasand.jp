@@ -14,5 +14,7 @@ await envCli({
     TUNASAND_APP_ID: [],
     TUNASAND_INSTALLATION_ID: [],
     TUNASAND_DEPLOY_KEY: [],
+    // 資料請求のボット対策のサイトの鍵: ビルドはローカルから実行（GitHub には配信しない）
+    TURNSTILE_SITE_KEY: [],
   },
 });

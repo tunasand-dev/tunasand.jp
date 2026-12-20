@@ -53,6 +53,7 @@ const C = P.certified;
   <section id="referral" class="band sec-strong scroll-mt-24">
     <div class="wrap">
       <SectionHead sub={R.sub} title={R.title} lead={R.lead} />
+      <p class="-mt-8 mb-8" data-reveal><a class="link" href={R.agency.href}><span class="t">{R.agency.label}</span><Arrow /></a></p>
       <div class="panel flow" role="img" aria-label={R.flow.figureTitle} data-reveal>
         <div class="flow-node flow-client"><b>{R.flow.client.title}</b><span>{R.flow.client.body}</span></div>
         <div class="flow-node flow-tunasand"><b class="flow-brand"><span class="flow-mark" aria-hidden="true" set:html={mark} />{R.flow.tunasand.title}</b><span>{R.flow.tunasand.body}</span></div>
