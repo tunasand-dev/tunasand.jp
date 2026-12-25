@@ -1,5 +1,5 @@
 // 公式サイトの書体の書き出し: Google Fonts のリポの元のフォント（OFL）から、公式サイトで使う文字だけのサブセットを WOFF2 で public/fonts/ に生成
-//   実行: pnpm --filter @tunasand.jp/site fonts（文言を変えて、glyphs.test.ts が失敗したとき。生成物はコミット）
+//   実行: pnpm --filter @tunasand.jp/site fonts（文言を変えた後。生成物はコミット）
 //   元のフォントはコミットを固定して取得し、node_modules/.cache/site-fonts に置く
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

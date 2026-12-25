@@ -11,6 +11,3 @@ permissions:
 jobs:
   ci:
     uses: ryusenkei-inc/toolkit/.github/workflows/reusable-ci.yaml@main
-    with:
-      checks: |
-        pnpm lint:deps

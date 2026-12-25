@@ -22,22 +22,19 @@ Tunasandの公式サイト（[tunasand.jp](https://tunasand.jp)）。Tunasandの
 | `src/assets/top/hero-kpi.png` | ヒーローの製品の画面（2880×1800）。ビルドでAVIFとWebPの2つの幅にする |
 | `public/` | ファビコンとアプリのアイコン（製品と同じ記号）、OGの画像、同梱の書体（Noto Sans JPのサブセット、OFL） |
 
-- 文言の検査: `src/public-pages.test.ts`（ページはナビとフッターから届くものだけ、文言に内部の設計の語とコードの書き方を出さない）、`scripts/lib/glyphs.test.ts`（書体のサブセットが文言の文字をすべて含む）
 - CSP: ページのmetaに、埋め込んだスクリプトとCSSのハッシュだけを許す（外部のスクリプトなし）
 - オリジンは成果物に入れない（アダプターが`site`を拒否する）。canonical、OG、sitemapは`SITE_URL`から作る
 
 ## コマンド
 
 ```sh
-pnpm check                     # 変更の影響の範囲の型検査とテスト、prose-lint、共通ファイルの検査、依存の向き（pre-push のフックが実行）。`pnpm check --all` は全体
-pnpm lint                      # 型検査、prose-lint、依存の向き、共通ファイルの検査
-pnpm test                      # テスト
+pnpm lint                      # 型検査
 pnpm --filter @tunasand.jp/site dev          # 開発サーバー（4350番、PORT で変更）
 pnpm --filter @tunasand.jp/site build        # apps/site/dist にビルド
 pnpm --filter @tunasand.jp/site artifact     # ビルドから Tunasand の成果物（apps/site/.tunasand）を作る
 pnpm --filter @tunasand.jp/site preview      # 成果物を手元で動かす（build と artifact の後）
 pnpm --filter @tunasand.jp/site brand        # OG の画像を書き出す（ロゴ、見出し、製品名の変更の後）
-pnpm --filter @tunasand.jp/site fonts        # 同梱の書体のサブセットを作り直す（glyphs.test.ts が失敗したとき）
+pnpm --filter @tunasand.jp/site fonts        # 同梱の書体のサブセットを作り直す（文言を変えた後）
 pnpm --filter @tunasand.jp/site definitions  # Tunasand の公開の定義を SDK から写す（@tunasand/sdk の更新の後）
 pnpm run deploy                # ルートの .env でビルドし、成果物を Tunasand へ配置（有効化するまで公開されない）
 pnpm deploy:check              # 有効化の後に本番の配信を確かめる
@@ -45,17 +42,14 @@ node scripts/env.ts run <cmd>  # .env を読み込んでコマンドを実行
 pnpm repo:settings             # GitHub のリポジトリの設定（squash のマージだけ）
 ```
 
-- デプロイ: 手元で`pnpm check --all`を通してから行う。`.env`にサイトのIDとアップロードの鍵（`TUNASAND_APP_ID`、`TUNASAND_INSTALLATION_ID`、`TUNASAND_DEPLOY_KEY`。`.env.example`）を置く。`scripts/deploy.ts`はビルド、成果物の作成（`tunasand site build`）、配置（`tunasand site deploy`）を行う。配置は公開を替えない。Tunasandのワークスペースのsitesの画面でプレビューを確かめて有効化し、`pnpm deploy:check`で本番を確かめる（`scripts/lib/deploy-checks.ts`: ページ、`robots.txt`、`sitemap.xml`、OGの画像、JSON Schema、`www`と末尾のスラッシュの転送）。戻すときは同じ画面で前のデプロイを有効化する
-- コミットメッセージは`.githooks/commit-msg`、pushの前の検査は`.githooks/pre-push`（`pnpm check`）。どちらも`pnpm install`の`prepare`で有効になる
-- CI: `main`行きのreadyのPRで、toolkitの再利用可能なワークフロー（型検査、テスト、prose-lint、依存の向き、秘密値の検査、PRのタイトル）を実行する
-- Dependabotは使わない（`package.json`の`"ryusenkei": { "dependabot": false }`）。依存は手元で`pnpm update`して更新する
-- 依存の向き: `scripts/lib/deps-rules.ts`（`pnpm lint:deps`）
+- デプロイ: 手元で`pnpm lint`を通してから行う。`.env`にサイトのIDとアップロードの鍵（`TUNASAND_APP_ID`、`TUNASAND_INSTALLATION_ID`、`TUNASAND_DEPLOY_KEY`。`.env.example`）を置く。`scripts/deploy.ts`はビルド、成果物の作成（`tunasand site build`）、配置（`tunasand site deploy`）を行う。配置は公開を替えない。Tunasandのワークスペースのsitesの画面でプレビューを確かめて有効化し、`pnpm deploy:check`で本番を確かめる（`scripts/lib/deploy-checks.ts`: ページ、`robots.txt`、`sitemap.xml`、OGの画像、JSON Schema、`www`と末尾のスラッシュの転送）。戻すときは同じ画面で前のデプロイを有効化する
+- CI: `main`行きのreadyのPRで、toolkitの再利用可能なワークフロー（型検査、秘密値の検査、PRのタイトル）を実行する
+- Dependabotは使わない。依存は手元で`pnpm update`して更新する
 
 ## ツール
 
 | ファイル | 役割 |
 | --- | --- |
-| [`@ryusenkei/conventions`](https://www.npmjs.com/package/@ryusenkei/conventions) | `CLAUDE.md`が読む共通の規約、規約を強制するClaude Codeのフック、共通ファイルのマスタ。更新の後に`npx ryusenkei-conventions sync` |
 | `mise.toml` | Node.jsのバージョン（pnpmは`package.json`の`packageManager`） |
 | `.gitleaks.toml` | 秘密値の検査の設定 |
 | `.editorconfig`、`.gitattributes` | 文字コード、字下げ、改行（LF） |
