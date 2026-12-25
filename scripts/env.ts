@@ -11,9 +11,7 @@ await envCli({
   //   `.env.example` に変数を追加したらここにも定義
   targets: {
     // Tunasand のホスティング: デプロイはローカルから実行（GitHub には配信しない）
-    TUNASAND_APP_ID: [],
-    TUNASAND_INSTALLATION_ID: [],
-    TUNASAND_DEPLOY_KEY: [],
+    TUNASAND_PUBLISH_KEY: [],
     // 資料請求のボット対策のサイトの鍵: ビルドはローカルから実行（GitHub には配信しない）
     TURNSTILE_SITE_KEY: [],
   },

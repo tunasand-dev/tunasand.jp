@@ -36,13 +36,14 @@ pnpm --filter @tunasand.jp/site preview      # 成果物を手元で動かす（
 pnpm --filter @tunasand.jp/site brand        # OG の画像を書き出す（ロゴ、見出し、製品名の変更の後）
 pnpm --filter @tunasand.jp/site fonts        # 同梱の書体のサブセットを作り直す（文言を変えた後）
 pnpm --filter @tunasand.jp/site definitions  # Tunasand の公開の定義を SDK から写す（@tunasand/sdk の更新の後）
-pnpm run deploy                # ルートの .env でビルドし、成果物を Tunasand へ配置（有効化するまで公開されない）
-pnpm deploy:check              # 有効化の後に本番の配信を確かめる
+pnpm run deploy                # ルートの .env でビルドし、成果物をアプリのバージョンとして Tunasand へ公開（切り替えるまで配信は替わらない）
+pnpm deploy:check              # バージョンの切り替えの後に本番の配信を確かめる
 node scripts/env.ts run <cmd>  # .env を読み込んでコマンドを実行
 pnpm repo:settings             # GitHub のリポジトリの設定（squash のマージだけ）
 ```
 
-- デプロイ: 手元で`pnpm lint`を通してから行う。`.env`にサイトのIDとアップロードの鍵（`TUNASAND_APP_ID`、`TUNASAND_INSTALLATION_ID`、`TUNASAND_DEPLOY_KEY`。`.env.example`）を置く。`scripts/deploy.ts`はビルド、成果物の作成（`tunasand site build`）、配置（`tunasand site deploy`）を行う。配置は公開を替えない。Tunasandのワークスペースのsitesの画面でプレビューを確かめて有効化し、`pnpm deploy:check`で本番を確かめる（`scripts/lib/deploy-checks.ts`: ページ、`robots.txt`、`sitemap.xml`、OGの画像、JSON Schema、`www`と末尾のスラッシュの転送）。戻すときは同じ画面で前のデプロイを有効化する
+- デプロイ: 手元で`pnpm lint`を通してから行う。`.env`に公開の鍵（`TUNASAND_PUBLISH_KEY`。`.env.example`）を置く。公開先のアプリ（組織`ryusenkei`のサイト`tunasand-jp-site`）は`scripts/deploy.ts`の`APP`に定める。`scripts/deploy.ts`はビルド、成果物の作成（`tunasand site build`）、アプリのバージョンの公開（`tunasand app publish --server`）を行う。公開の受付は索引の`manifest_version`を使わず、バージョンは登録簿が採番するので、`artifact`の`--manifest-version`は固定の`1`とする。公開はインストールのバージョンを替えない
+- 切り替え: プロジェクト「コーポレート」のインストール`01ma8tb190f7q902wagzgjc5p7`で行う。`preview_installation_version`（`POST /v1/installations/{id}/versions/{version}:preview`）のticketでプレビューを確かめ、`consent_installation`（`POST /v1/installations/{id}:consent`。versionとcapabilitiesは`preview_installations`にinstallation_idを渡して取る）で新しいバージョンに切り替え、`pnpm deploy:check`で本番を確かめる。戻すときは`restore_installation_version`で前のバージョンに戻す
 - CI: `main`行きのreadyのPRで、toolkitの再利用可能なワークフロー（型検査、秘密値の検査、PRのタイトル）を実行する
 - Dependabotは使わない。依存は手元で`pnpm update`して更新する
 
