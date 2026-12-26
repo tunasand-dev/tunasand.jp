@@ -1,6 +1,5 @@
 {
   "manifest_version": 1,
-  "kind": "site",
   "runtime": "hosted",
   "capabilities": {
     "document_request": ["submit"]
