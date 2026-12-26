@@ -8,6 +8,7 @@ Tunasandの公式サイト（tunasand.jp）。構成とコマンドはREADME.md�
 - 設定値は`apps/site/src/config.ts`、色・余白などの定数と共通の部品は`apps/site/src/styles/base.css`に置く
 - `apps/site/src/integrations.json`と`public/schemas/events/`は手で直さず、`pnpm --filter @tunasand.jp/site definitions`でSDKから写す
 - 秘密値は`.env`に置き、コミットしない
+- 道具は`mise.toml`で宣言し、全体の設定とPCに入っている道具に頼らない
 
 ## 書き方
 
