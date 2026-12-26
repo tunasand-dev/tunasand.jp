@@ -1,9 +1,10 @@
 import tailwindcss from '@tailwindcss/vite';
 import tunasand from '@tunasand/sdk/astro';
-import { defineConfig, envField } from 'astro/config';
+import { defineConfig } from 'astro/config';
+import { devOperations } from './scripts/dev-operations.ts';
 
 /* 製品の公式サイト: ページは静的に出力し、Tunasand のホスティングが配信（アダプター = @tunasand/sdk/astro）
-   資料請求の受付のルートだけ prerender = false でホスティングが実行
+   資料請求の受付とボット対策のウィジェットのルートだけ prerender = false でホスティングが実行
    オリジン: 成果物に入れない（アダプターが site を拒否）。canonical・OG・sitemap は src/config.ts の SITE_URL
    CSP: ページの meta に、埋め込んだスクリプト・CSS のハッシュと、資料請求のボット対策（Turnstile）のスクリプトと iframe だけ */
 export default defineConfig({
@@ -16,10 +17,9 @@ export default defineConfig({
   output: 'static',
   // セッションは不使用（アダプターが不可）
   session: false,
-  adapter: tunasand(),
+  // operations: 開発サーバーの操作（scripts/dev-operations.ts、ビルドには入らない）
+  adapter: tunasand({ operations: devOperations() }),
   vite: { plugins: [tailwindcss()] },
-  // ボット対策のサイトの鍵（公開の値、.env）。なしはウィジェットを置かない
-  env: { schema: { TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true }) } },
   security: {
     csp: {
       directives: ["default-src 'self'", "img-src 'self' data:", "connect-src 'self'", "frame-src https://challenges.cloudflare.com", "object-src 'none'", "base-uri 'self'", "form-action 'self'"],
