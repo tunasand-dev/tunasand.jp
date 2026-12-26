@@ -1,8 +1,9 @@
 /* 資料請求の受付: 宣言（AGENCY_REQUEST_FORM）で検査し、接続元ごとの回数の制限の後に、コーポレートのフォームの受付へ中継する
-   ボット対策のトークンの検証と回答の保存は Tunasand が行う。入力の値（個人情報）はログに出さない */
+   ボット対策のトークンの検証と回答の保存は Tunasand が行う。入力の値（個人情報）はログに出さない
+   開発サーバーは、操作（scripts/dev-operations.ts）が受付と制限を代行する（Tunasand へ送らない） */
 import { err, ok } from '@ryusenkei/core';
 import type { RateLimiter } from '@ryusenkei/web/form/server';
-import { createFormsClient, formSubmissionHandler } from '@tunasand/sdk/forms';
+import { formSubmissionHandler } from '@tunasand/sdk/forms';
 import { tokenBuckets } from '@tunasand/sdk/resources';
 import type { APIRoute } from 'astro';
 import { AGENCY_REQUEST, AGENCY_REQUEST_FORM } from '../../agency.ts';
@@ -17,15 +18,6 @@ const bucketLimiter: RateLimiter<'rate_limited'> = {
   },
 };
 
-// 開発サーバーは Tunasand へ送らず、受付の応答だけを返す
-const devClient = createFormsClient(async () => new Response(JSON.stringify({ ok: true, id: 'dev' }), { status: 201 }));
-const devLimiter: RateLimiter = { limit: async () => ok() };
-
-const handler = formSubmissionHandler(
-  AGENCY_REQUEST.collection,
-  import.meta.env.DEV
-    ? { forms: { [AGENCY_REQUEST.collection]: AGENCY_REQUEST_FORM }, rateLimiter: devLimiter, client: devClient }
-    : { forms: { [AGENCY_REQUEST.collection]: AGENCY_REQUEST_FORM }, rateLimiter: bucketLimiter },
-);
+const handler = formSubmissionHandler(AGENCY_REQUEST.collection, { forms: { [AGENCY_REQUEST.collection]: AGENCY_REQUEST_FORM }, rateLimiter: bucketLimiter });
 
 export const POST: APIRoute = ({ request }) => handler(request);

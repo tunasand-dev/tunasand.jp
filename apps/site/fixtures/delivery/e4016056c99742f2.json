@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/forms/document_request",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": "{\"form\":\"document_request\",\"label\":\"資料請求の受付\",\"fields\":{},\"labels\":{},\"choices\":{},\"bot_challenge\":{\"provider\":\"turnstile\",\"site_key\":\"1x00000000000000000000AA\",\"token_field\":\"bot_token\"}}"
+}

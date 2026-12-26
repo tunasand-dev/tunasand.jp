@@ -44,6 +44,7 @@ pnpm repo:settings             # GitHub のリポジトリの設定（squash の
 
 - デプロイ: 手元で`pnpm lint`を通してから行う。`.env`に公開の鍵（`TUNASAND_PUBLISH_KEY`。`.env.example`）を置く。公開先のアプリ（組織`ryusenkei`のサイト`tunasand-jp-site`）は`scripts/deploy.ts`の`APP`に定める。`scripts/deploy.ts`はビルド、成果物の作成（`tunasand site build`）、アプリのバージョンの公開（`tunasand app publish --server`）を行う。公開の受付は索引の`manifest_version`を使わず、バージョンは登録簿が採番するので、`artifact`の`--manifest-version`は固定の`1`とする。公開はインストールのバージョンを替えない
 - 切り替え: プロジェクト「コーポレート」のインストール`01ma8tb190f7q902wagzgjc5p7`で行う。`preview_installation_version`（`POST /v1/installations/{id}/versions/{version}:preview`）のticketでプレビューを確かめ、`consent_installation`（`POST /v1/installations/{id}:consent`。versionとcapabilitiesは`preview_installations`にinstallation_idを渡して取る）で新しいバージョンに切り替え、`pnpm deploy:check`で本番を確かめる。戻すときは`restore_installation_version`で前のバージョンに戻す
+- 資料請求のフォーム: `/partners/agency`のウィジェットは、コーポレートのコレクション`document_request`のフォームの定義の`bot_challenge`を、`src/pages/api/document-request/challenge.ts`が実行のときに読む。鍵はビルドに入らない。開発サーバーは`scripts/dev-operations.ts`が`fixtures/delivery`の記録（Turnstileのテスト用の鍵）を返し、Tunasandへは送らない
 - CI: `main`行きのreadyのPRで、toolkitの再利用可能なワークフロー（型検査、秘密値の検査、PRのタイトル）を実行する
 - Dependabotは使わない。依存は手元で`pnpm update`して更新する
 

@@ -12,7 +12,5 @@ await envCli({
   targets: {
     // Tunasand のホスティング: デプロイはローカルから実行（GitHub には配信しない）
     TUNASAND_PUBLISH_KEY: [],
-    // 資料請求のボット対策のサイトの鍵: ビルドはローカルから実行（GitHub には配信しない）
-    TURNSTILE_SITE_KEY: [],
   },
 });

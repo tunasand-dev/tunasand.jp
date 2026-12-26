@@ -1,6 +1,4 @@
 ---
-import { TURNSTILE_TEST_KEYS } from '@ryusenkei/web/turnstile';
-import { TURNSTILE_SITE_KEY } from 'astro:env/client';
 import { AGENCY_CASE_TYPES, AGENCY_PAGE, AGENCY_REQUEST_FIELDS } from '../../agency.ts';
 import RolesFigure from '../../components/agency/RolesFigure.astro';
 import StackFigure from '../../components/agency/StackFigure.astro';
@@ -17,8 +15,6 @@ const J = P.join;
 const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(J.mailSubject)}`;
 const R = P.request;
 const F = AGENCY_REQUEST_FIELDS;
-/* ボット対策: 開発はテストの鍵（常に通る）、本番はコーポレートのフォームの定義の bot_challenge.site_key と同じ値（.env） */
-const siteKey = import.meta.env.DEV ? TURNSTILE_TEST_KEYS.sitekey.pass : TURNSTILE_SITE_KEY;
 ---
 
 <SiteLayout title={`${P.meta.title} | ${PRODUCT.name}`} description={P.meta.description} jsonLd={[breadcrumbNode(P.meta.title)]}>
@@ -243,8 +239,8 @@ const siteKey = import.meta.env.DEV ? TURNSTILE_TEST_KEYS.sitekey.pass : TURNSTI
           </div>
           <span class="ag-err" id="err-case_type"></span>
         </fieldset>
-        {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light" data-size="flexible" />}
-        <button class="btn btn-primary w-full" type="submit"><span data-label>{R.submit}</span><Arrow /></button>
+        <div data-challenge></div>
+        <button class="btn btn-primary w-full" type="submit" disabled><span data-label>{R.submit}</span><Arrow /></button>
         <p class="ag-status" role="status" aria-live="polite"></p>
         <noscript><p class="ag-status">{R.noscript}</p></noscript>
       </form>
@@ -257,13 +253,25 @@ const siteKey = import.meta.env.DEV ? TURNSTILE_TEST_KEYS.sitekey.pass : TURNSTI
   </section>
 
   <Join title={J.title} body={J.lead} cta={J.cta} mailSubject={J.mailSubject} />
-  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script>
-    /* 資料請求: 宣言（AGENCY_REQUEST_FORM）で先に検査し、サーバーのルートへ送る。項目のエラーと全体の結果を表示する */
+    /* 資料請求: 宣言（AGENCY_REQUEST_FORM）で先に検査し、サーバーのルートへ送る。項目のエラーと全体の結果を表示する
+       ボット対策: フォームの定義の bot_challenge を実行のときに /api/document-request/challenge から読み、ウィジェットを描く（鍵はビルドに入れない） */
     import { parseForm, problemMessage } from '@ryusenkei/web/form';
     import { AGENCY_PAGE, AGENCY_REQUEST_FORM } from '../../agency.ts';
 
     type Problem = Parameters<typeof problemMessage>[0];
+    type Challenge = { siteKey: string; tokenField: string; script: string };
+    type Turnstile = { render(element: HTMLElement, options: Record<string, string>): string; reset(widgetId: string): void };
+    const turnstile = () => (window as unknown as { turnstile?: Turnstile }).turnstile;
+    const loadScript = (src: string) =>
+      new Promise<void>((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = `${src}?render=explicit`;
+        script.async = true;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error('script'));
+        document.head.append(script);
+      });
     const T = AGENCY_PAGE.request;
     /** 応答の error のコード（@tunasand/sdk/forms と Tunasand の受付）から全体の結果の文言へ */
     const RESULTS: Record<string, string> = {
@@ -278,6 +286,23 @@ const siteKey = import.meta.env.DEV ? TURNSTILE_TEST_KEYS.sitekey.pass : TURNSTI
       const status = form.querySelector<HTMLElement>('.ag-status');
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       const label = form.querySelector<HTMLElement>('[data-label]');
+      let widgetId: string | undefined;
+      const prepare = async () => {
+        try {
+          const response = await fetch('/api/document-request/challenge');
+          if (!response.ok) throw new Error('challenge');
+          const challenge = (await response.json()) as Challenge | null;
+          const slot = form.querySelector<HTMLElement>('[data-challenge]');
+          if (challenge && slot) {
+            await loadScript(challenge.script);
+            widgetId = turnstile()?.render(slot, { sitekey: challenge.siteKey, 'response-field-name': challenge.tokenField, theme: 'light', size: 'flexible' });
+          }
+          if (button) button.disabled = false;
+        } catch {
+          if (status) status.textContent = T.results.unavailable;
+        }
+      };
+      void prepare();
       const showProblems = (problems: readonly Problem[]) => {
         for (const p of problems) {
           const err = form.querySelector(`#err-${p.path}`);
@@ -308,7 +333,7 @@ const siteKey = import.meta.env.DEV ? TURNSTILE_TEST_KEYS.sitekey.pass : TURNSTI
           }
           if (result.problems?.length) showProblems(result.problems);
           if (status) status.textContent = (result.error && RESULTS[result.error]) || T.results.unavailable;
-          if (result.error === 'bot_check_failed' || result.error === 'bot_challenge_failed') (window as { turnstile?: { reset: () => void } }).turnstile?.reset();
+          if (widgetId && (result.error === 'bot_check_failed' || result.error === 'bot_challenge_failed')) turnstile()?.reset(widgetId);
         } catch {
           if (status) status.textContent = T.results.unavailable;
         } finally {
