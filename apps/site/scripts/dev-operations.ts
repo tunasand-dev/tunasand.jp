@@ -1,5 +1,5 @@
-import type { CodeOperations } from '@tunasand/sdk/code';
-import { fixtureDelivery } from '@tunasand/sdk/dev';
+import type { CodeOperations } from '@tunasand/sdk/app/code';
+import { fixtureDelivery } from '@tunasand/sdk/app/dev';
 
 /* 手元の開発サーバーの操作（astro.config の tunasand の operations、ビルドには入らない）
    配信 delivery: fixtures/delivery の記録の再生（フォームの宣言。ボット対策の鍵は Turnstile のテスト用で、常に成功）
