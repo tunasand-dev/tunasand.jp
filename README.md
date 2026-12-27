@@ -6,7 +6,7 @@ Tunasandの公式サイト（[tunasand.jp](https://tunasand.jp)）。Tunasandの
 
 | パス | 役割 | 技術 |
 | --- | --- | --- |
-| [`apps/site`](apps/site) | サイト本体。ページはすべて静的に出力し、Tunasandのホスティングが配信する（アダプター`@tunasand/sdk/astro`、サイトのマニフェスト`tunasand-app.json`） | Astro、Tailwind CSS v4 |
+| [`apps/site`](apps/site) | サイト本体。ページはすべて静的に出力し、Tunasandのホスティングが配信する（アダプター`@tunasand/astro`、サイトのマニフェスト`tunasand-app.json`） | Astro、Tailwind CSS v4 |
 | `scripts/` | リポジトリの運用（`.env`の操作、デプロイと配信の確認） | Node.js |
 
 ### apps/site

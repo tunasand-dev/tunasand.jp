@@ -4,9 +4,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
-    "environment": {
-      "type": "string"
-    },
     "label": {
       "type": "object",
       "properties": {
@@ -97,7 +94,6 @@
     }
   },
   "required": [
-    "environment",
     "label",
     "target",
     "end_user_id"

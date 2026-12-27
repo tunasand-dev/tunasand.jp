@@ -29,9 +29,12 @@ importers:
       '@ryusenkei/web':
         specifier: ^0.17.0
         version: 0.17.0
+      '@tunasand/astro':
+        specifier: ^0.49.0
+        version: 0.49.0(@tunasand/sdk@0.49.0(react@19.3.1))(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       '@tunasand/sdk':
-        specifier: ^0.47.0
-        version: 0.47.0(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(react@19.3.1)
+        specifier: ^0.49.0
+        version: 0.49.0(react@19.3.1)
       astro:
         specifier: ^7.4.4
         version: 7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
@@ -757,6 +760,9 @@ packages:
   '@ryusenkei/core@0.8.0':
     resolution: {integrity: sha512-f1reggdmLTaeUtetrJSVOzkeSZOyzpi8JOn4rdENYKUPTByXKpMCmP3Q7ttvdxyCzGbpEXvJSn7zouedzW2vNw==}
 
+  '@ryusenkei/core@0.9.0':
+    resolution: {integrity: sha512-Wacmc8WgMI2zX++0RFJsJh/ApsFKZn2OAR4oSW3G4gUYIoy4+3y1NXWOJP5OrNQP9ZeG30x1c8N3EEOaUJWkYw==}
+
   '@ryusenkei/scripts@0.6.1':
     resolution: {integrity: sha512-4GDsGOsXJouHhtlaTsjbr9qSt1hoYCKHQEfKohg6H3QMpekzq/tJCO4iZkgld6l/Qo2EGnLPwIswhWnT759jvQ==}
     engines: {node: '>=24'}
@@ -892,16 +898,20 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tunasand/sdk@0.47.0':
-    resolution: {integrity: sha512-BecqLRApJroPQbPuXxSQkF1mwVsbYoUtbO0fDUh514lU3A5F2u4we8eFHNGMyhVM0fk2N+XvY9PfHAW6Kk4iLA==}
+  '@tunasand/astro@0.49.0':
+    resolution: {integrity: sha512-9FJH+2XOO0pQXV3Ir8d1QCzABWNaJlbWKMC88NvjGBBPWPlLq+1a5UP5VzoRtv39EOctNmv1iQukdsJY04Rqgg==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      '@tunasand/sdk': '>=0.49.0 <1.0.0'
+      astro: '>=7 <8'
+
+  '@tunasand/sdk@0.49.0':
+    resolution: {integrity: sha512-w4pHGCLf1Jb3odLysgF6jV026CnYnfcPuMypYOt28KxZw8Bpo9T2q+hC4tz1IzUToQqdo6rRoeTI2+oKyZFGmA==}
     hasBin: true
     peerDependencies:
-      astro: '>=7 <8'
       react: '>=19 <20'
       react-dom: '>=19 <20'
     peerDependenciesMeta:
-      astro:
-        optional: true
       react:
         optional: true
       react-dom:
@@ -2654,6 +2664,8 @@ snapshots:
 
   '@ryusenkei/core@0.8.0': {}
 
+  '@ryusenkei/core@0.9.0': {}
+
   '@ryusenkei/scripts@0.6.1':
     dependencies:
       '@ryusenkei/core': 0.8.0
@@ -2773,17 +2785,20 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  '@tunasand/sdk@0.47.0(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(react@19.3.1)':
+  '@tunasand/astro@0.49.0(@tunasand/sdk@0.49.0(react@19.3.1))(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
+    dependencies:
+      '@tunasand/sdk': 0.49.0(react@19.3.1)
+      astro: 7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
+  '@tunasand/sdk@0.49.0(react@19.3.1)':
     dependencies:
       '@remote-dom/core': 1.12.1
-      '@ryusenkei/core': 0.8.0
+      '@ryusenkei/core': 0.9.0
       '@ryusenkei/web': 0.17.0
-      htmlparser2: 10.1.0
       temporal-polyfill: 1.0.9
       use-intl: 4.16.2(react@19.3.1)
       zod: 4.6.7
     optionalDependencies:
-      astro: 7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       react: 19.3.1
     transitivePeerDependencies:
       - '@preact/signals-core'

@@ -1,9 +1,9 @@
 import tailwindcss from '@tailwindcss/vite';
-import tunasand from '@tunasand/sdk/astro';
+import tunasand from '@tunasand/astro';
 import { defineConfig } from 'astro/config';
 import { devOperations } from './scripts/dev-operations.ts';
 
-/* 製品の公式サイト: ページは静的に出力し、Tunasand のホスティングが配信（アダプター = @tunasand/sdk/astro）
+/* 製品の公式サイト: ページは静的に出力し、Tunasand のホスティングが配信（アダプター = @tunasand/astro）
    資料請求の受付とボット対策のウィジェットのルートだけ prerender = false でホスティングが実行
    オリジン: 成果物に入れない（アダプターが site を拒否）。canonical・OG・sitemap は src/config.ts の SITE_URL
    CSP: ページの meta に、埋め込んだスクリプト・CSS のハッシュと、資料請求のボット対策（Turnstile）のスクリプトと iframe だけ */

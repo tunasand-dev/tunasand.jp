@@ -3,8 +3,8 @@
    開発サーバーは、操作（scripts/dev-operations.ts）が受付と制限を代行する（Tunasand へ送らない） */
 import { err, ok } from '@ryusenkei/core';
 import type { RateLimiter } from '@ryusenkei/web/form/server';
-import { formSubmissionHandler } from '@tunasand/sdk/forms';
-import { tokenBuckets } from '@tunasand/sdk/resources';
+import { formSubmissionHandler } from '@tunasand/sdk/app/forms';
+import { tokenBuckets } from '@tunasand/sdk/app/resources';
 import type { APIRoute } from 'astro';
 import { AGENCY_REQUEST, AGENCY_REQUEST_FORM } from '../../agency.ts';
 

@@ -2,14 +2,14 @@ import type { Paragraph } from '@ryusenkei/web/legal';
 import { PRODUCT } from './config.ts';
 import INTEGRATION_ROWS from './integrations.json' with { type: 'json' };
 
-/* 連携のアプリのページ（/integrations/<アプリの id>）
+/* 連携のアプリのページ（/integrations/<アプリの name>）
    一覧は Tunasand の公開の定義の integrations.json（scripts/definitions.ts が写す。アプリの追加でページも増える）
    外部のサービスの OAuth のブランドの確認で、ホームページから辿れる、アプリの機能とユーザーデータの扱いの説明として使う
    取得、保存、削除、第三者への提供は privacy.ts の connectedServices と同じ内容にする
    導入文はここの INTEGRATION_LEADS が持つ（マニフェストの説明は導入先の画面と AI に向けた内部の説明のため使わない） */
 
 export type Integration = Readonly<{
-  id: string;
+  name: string;
   label: string;
   accounts: readonly Readonly<{ label: string; issuer: string; scopes: readonly string[] }>[];
   channels: readonly Readonly<{ label: string; scopes: readonly string[] }>[];
@@ -25,7 +25,7 @@ export const integrationPath = (id: string): string => `/integrations/${id}`;
 
 const P = PRODUCT.name;
 
-/** 連携のページの導入文（アプリの id ごと、利用者に向けた文。アプリを足したらここにも足す） */
+/** 連携のページの導入文（アプリの name ごと、利用者に向けた文。アプリを足したらここにも足す） */
 export const INTEGRATION_LEADS: Readonly<Record<string, readonly string[]>> = {
   google: [
     `Google連携は、${P}にGoogleのアカウントを接続して、GoogleカレンダーとGoogle Search Consoleを使えるようにするアプリです。`,
@@ -34,8 +34,8 @@ export const INTEGRATION_LEADS: Readonly<Record<string, readonly string[]>> = {
 };
 
 const leadOf = (app: Integration): readonly string[] => {
-  const lead = INTEGRATION_LEADS[app.id];
-  if (!lead) throw new Error(`missing integration lead: ${app.id}`);
+  const lead = INTEGRATION_LEADS[app.name];
+  if (!lead) throw new Error(`missing integration lead: ${app.name}`);
   return lead;
 };
 
