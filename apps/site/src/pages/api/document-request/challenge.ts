@@ -1,6 +1,6 @@
 /* 資料請求のフォームのボット対策のウィジェット: フォームの定義の bot_challenge を実行のときに返す
    定義にウィジェットがなければ null、取得の失敗は502（ページは「利用できない」の文言を表示） */
-import { BOT_CHALLENGE_WIDGETS, createFormsClient } from '@tunasand/sdk/app/forms';
+import { BOT_CHALLENGE_WIDGETS, createFormsClient } from '@tunasand/sdk/site/forms';
 import type { APIRoute } from 'astro';
 import { AGENCY_REQUEST } from '../../../agency.ts';
 
