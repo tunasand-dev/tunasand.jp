@@ -11,7 +11,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = fileURLToPath(new URL('../apps/site', import.meta.url));
 
 /** 公開先のアプリ（組織 ryusenkei のサイト tunasand-jp-site） */
-const APP = { organization: '2ykptppeee809sgffbst7g8rvq', id: '01ma8tan3rfj3916kac4zgtstm' } as const;
+const APP = { organization: '5e9db56b-39ce-4013-983d-ebce8f046377', id: '01a291a5-5478-7c86-909a-6a613f0d6754' } as const;
 
 /** コマンドの実行（失敗したら終了） */
 function run(command: string, args: string[], options: Parameters<typeof execSync>[2] = {}): void {
