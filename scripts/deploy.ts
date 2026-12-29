@@ -1,10 +1,10 @@
 // サイトのアプリのバージョンの公開（ローカルから実行。インストールのバージョンは替えない）
 //   pnpm run deploy（`node scripts/env.ts run` が `.env` を読み込み）
 //   1. ビルドと成果物（`apps/site` の build と artifact）
-//   2. バージョンの公開（`tunasand app publish --server`、資格は公開の鍵 `TUNASAND_PUBLISH_KEY`）
-//   3. プレビュー、切り替え、前のバージョンへの戻し: README の手順。切り替えの後に `pnpm deploy:check`
+//   2. バージョンの公開（`tunasand publish --server --json`、資格は公開の鍵 `TUNASAND_PUBLISH_KEY`）。出力の `previews` のURLを表示
+//   3. 切り替え、前のバージョンへの戻し: README の手順。切り替えの後に `pnpm deploy:check`
 import { fileURLToPath } from 'node:url';
-import { checkUrls, execSync, formatCheckResults } from '@ryusenkei/scripts';
+import { checkUrls, execOutputSync, execSync, formatCheckResults } from '@ryusenkei/scripts';
 import { postDeployChecks, SITE_ORIGIN } from './lib/deploy-checks.ts';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -43,5 +43,12 @@ if (!process.env.TUNASAND_PUBLISH_KEY) {
 }
 run('pnpm', ['--filter', '@tunasand.jp/site', 'run', 'build'], { cwd: ROOT });
 run('pnpm', ['--filter', '@tunasand.jp/site', 'run', 'artifact'], { cwd: ROOT });
-run('pnpm', ['exec', 'tunasand', 'app', 'publish', '--org', APP.organization, '--app', APP.id, '--server', '.tunasand', 'tunasand-app.json'], { cwd: SITE });
-console.log('公開の完了（インストールは前のバージョンのまま）。README の手順でプレビューを確かめて切り替え、pnpm deploy:check を実行する');
+const published = execOutputSync('pnpm', ['exec', 'tunasand', 'publish', '--org', APP.organization, '--app', APP.id, '--server', '.tunasand', '--json', 'tunasand-app.json'], { cwd: SITE });
+if (published === null) {
+  console.error('失敗: tunasand publish');
+  process.exit(1);
+}
+const { version, previews } = JSON.parse(published.trim().split('\n').at(-1) ?? '') as { version: string; previews: { installation: string; project: string; url: string }[] };
+console.log(`公開の完了: バージョン ${version}（インストールは前のバージョンのまま）`);
+for (const preview of previews) console.log(`プレビュー（プロジェクト ${preview.project}）: ${preview.url}`);
+console.log('プレビューを確かめて切り替え、pnpm deploy:check を実行する');

@@ -51,9 +51,6 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.5(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
-      '@tunasand/site-preview':
-        specifier: ^0.14.0
-        version: 0.14.0(react@19.3.1)
       playwright-core:
         specifier: ^1.64.1
         version: 1.66.1
@@ -916,10 +913,6 @@ packages:
         optional: true
       react-dom:
         optional: true
-
-  '@tunasand/site-preview@0.14.0':
-    resolution: {integrity: sha512-NELADvr6o3h/GXQpHR9qIhPWMDMnWGrjn/Jj0O8rJHHK1i8TRmk3BUlRe1mzUmEJxVZKrt/MqQc3m5rnjju55w==}
-    engines: {node: '>=24'}
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -2804,14 +2797,6 @@ snapshots:
       - '@preact/signals-core'
       - '@types/react'
       - preact
-
-  '@tunasand/site-preview@0.14.0(react@19.3.1)':
-    dependencies:
-      use-intl: 4.16.2(react@19.3.1)
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - '@types/react'
-      - react
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
