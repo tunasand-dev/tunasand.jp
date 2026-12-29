@@ -41,7 +41,7 @@ node scripts/env.ts run <cmd>  # .env を読み込んでコマンドを実行
 pnpm repo:settings             # GitHub のリポジトリの設定（squash のマージだけ）
 ```
 
-- デプロイ: 手元で`pnpm lint`を通してから行う。`.env`に公開の鍵（`TUNASAND_PUBLISH_KEY`。`.env.example`）を置く。公開先のアプリ（組織`ryusenkei`のサイト`tunasand-jp-site`）は`scripts/deploy.ts`の`APP`に定める。`scripts/deploy.ts`はビルド、成果物の作成（`tunasand site build`）、アプリのバージョンの公開（`tunasand publish --server --json`）とプレビューの URL の表示を行う。公開の受付は索引の`manifest_version`を使わず、バージョンは登録簿が採番するので、`artifact`の`--manifest-version`は固定の`1`とする。公開はインストールのバージョンを替えない
+- デプロイ: 手元で`pnpm lint`を通してから行う。`.env`に公開の鍵（`TUNASAND_PUBLISH_KEY`。`.env.example`）を置く。公開先のアプリ（組織`ryusenkei`のサイト`tunasand-jp-site`）は`scripts/deploy.ts`の`APP`に定める。`scripts/deploy.ts`はビルド、成果物の作成（`tunasand site build`）、アプリのバージョンの公開（`tunasand publish --artifact --json`）とプレビューの URL の表示を行う。公開の受付は索引の`manifest_version`を使わず、バージョンは登録簿が採番するので、`artifact`の`--manifest-version`は固定の`1`とする。公開はインストールのバージョンを替えない
 - プレビュー: `pnpm run deploy`の出すURLをワークスペースで開き、公開したバージョンを確かめる
 - 切り替え: プロジェクト「コーポレート」のインストール`01ma8tb190f7q902wagzgjc5p7`で、ワークスペースのバージョンの一覧か`pnpm exec tunasand site switch --installation 01ma8tb190f7q902wagzgjc5p7 --version <バージョンのID>`（`apps/site`で実行、資格は`tunasand login`）で行い、`pnpm deploy:check`で本番を確かめる。戻すときも同じ命令で前のバージョンを指す
 - 資料請求のフォーム: `/partners/agency`のウィジェットは、コーポレートのコレクション`document_request`のフォームの定義の`bot_challenge`を、`src/pages/api/document-request/challenge.ts`が実行のときに読む。鍵はビルドに入らない。開発サーバーは`scripts/dev-operations.ts`が`fixtures/delivery`の記録（Turnstileのテスト用の鍵）を返し、Tunasandへは送らない
