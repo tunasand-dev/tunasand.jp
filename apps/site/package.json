@@ -15,8 +15,8 @@
     "@ryusenkei/company": "^0.2.0",
     "@ryusenkei/core": "^0.8.0",
     "@ryusenkei/web": "^0.17.0",
-    "@tunasand/astro": "^0.53.0",
-    "@tunasand/sdk": "^0.53.0",
+    "@tunasand/astro": "^0.54.0",
+    "@tunasand/sdk": "^0.54.0",
     "astro": "^7.4.4",
     "budoux": "^0.10.2"
   },
