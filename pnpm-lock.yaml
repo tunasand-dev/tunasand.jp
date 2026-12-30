@@ -30,11 +30,11 @@ importers:
         specifier: ^0.17.0
         version: 0.17.0
       '@tunasand/astro':
-        specifier: ^0.52.0
-        version: 0.52.0(@tunasand/sdk@0.52.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1))(astro@7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.53.0
+        version: 0.53.0(@tunasand/sdk@0.53.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1))(astro@7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@tunasand/sdk':
-        specifier: ^0.52.0
-        version: 0.52.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)
+        specifier: ^0.53.0
+        version: 0.53.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)
       astro:
         specifier: ^7.4.4
         version: 7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -1054,18 +1054,18 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tunasand/astro@0.52.0':
-    resolution: {integrity: sha512-O/GkxBqTp0kJM9O4I/qqblIy+Q3CnVig0eV5zaiZzu71SjoHU3J0vGBvzawPo7j9TrH/NhcTV3csiNC9EZcJkg==}
+  '@tunasand/astro@0.53.0':
+    resolution: {integrity: sha512-ZMMuX2rcAoTMSpTA7utwBYUfn21f5UcXPzZWxvySiYWSveQg1bQC0EagB04oKJ86Sth0fe6r8P/tJasP23O/sg==}
     engines: {node: '>=24'}
     peerDependencies:
-      '@tunasand/sdk': '>=0.52.0 <1.0.0'
+      '@tunasand/sdk': '>=0.53.0 <1.0.0'
       astro: '>=7 <8'
 
   '@tunasand/openapi@0.1.0':
     resolution: {integrity: sha512-bZJsM9koA3ifS2PVCIiI+hjQQjdhy3gWAYX6K53xH8QRPQvEiGrKw28kc5Y1xfV4/bwBmVSv9vDVHs992YIWSA==}
 
-  '@tunasand/sdk@0.52.0':
-    resolution: {integrity: sha512-JOjGrDEwzD90z1SAnf369gAp/x0usT3A739Pl3q+11kuYFcGda4wr4EqpYcRThMJ8xCwyuZ8KeSu11ZtSfFsTg==}
+  '@tunasand/sdk@0.53.0':
+    resolution: {integrity: sha512-25AhJKYSqVyQI2+yAM/1IuZPwNAk67YVFelfG2ozTkxngo3Yi21001ww93vVlMSntkZ7vdHhKfU1wHBDd8sVQw==}
     hasBin: true
     peerDependencies:
       react: '>=19 <20'
@@ -3208,14 +3208,14 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
-  '@tunasand/astro@0.52.0(@tunasand/sdk@0.52.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1))(astro@7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@tunasand/astro@0.53.0(@tunasand/sdk@0.53.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1))(astro@7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      '@tunasand/sdk': 0.52.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)
+      '@tunasand/sdk': 0.53.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)
       astro: 7.5.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
   '@tunasand/openapi@0.1.0': {}
 
-  '@tunasand/sdk@0.52.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)':
+  '@tunasand/sdk@0.53.0(micromark-util-types@2.0.3)(micromark@4.0.3)(react@19.3.1)':
     dependencies:
       '@remote-dom/core': 1.12.1
       '@ryusenkei/core': 0.9.0

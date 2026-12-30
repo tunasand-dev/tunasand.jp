@@ -1,6 +1,6 @@
 // サイトのアプリのバージョンの公開（ローカルから実行。インストールのバージョンは替えない）
 //   pnpm run deploy（`node scripts/env.ts run` が `.env` を読み込み）
-//   1. ビルドと成果物（`apps/site` の build と artifact）
+//   1. ロックのとおりのインストール（`pnpm install --frozen-lockfile`）、ビルドと成果物（`apps/site` の build と artifact）
 //   2. バージョンの公開（`tunasand publish --artifact --json`、資格は公開の鍵 `TUNASAND_PUBLISH_KEY`）。出力の `previews` のURLを表示
 //   3. 切り替え、前のバージョンへの戻し: README の手順。切り替えの後に `pnpm deploy:check`
 import { fileURLToPath } from 'node:url';
@@ -41,6 +41,7 @@ if (!process.env.TUNASAND_PUBLISH_KEY) {
   console.error('未設定（.env.example を参照）: TUNASAND_PUBLISH_KEY');
   process.exit(1);
 }
+run('pnpm', ['install', '--frozen-lockfile'], { cwd: ROOT });
 run('pnpm', ['--filter', '@tunasand.jp/site', 'run', 'build'], { cwd: ROOT });
 run('pnpm', ['--filter', '@tunasand.jp/site', 'run', 'artifact'], { cwd: ROOT });
 const published = execOutputSync('pnpm', ['exec', 'tunasand', 'publish', '--org', APP.organization, '--app', APP.id, '--artifact', '.tunasand', '--json', 'tunasand-app.json'], { cwd: SITE });
